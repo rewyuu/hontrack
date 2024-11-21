@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 15, 2024 at 01:17 PM
+-- Generation Time: Nov 15, 2024 at 03:45 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -34,7 +34,7 @@ CREATE TABLE `book` (
   `author` varchar(50) DEFAULT NULL,
   `published` date DEFAULT NULL,
   `status` varchar(50) DEFAULT NULL,
-  `book_stock` int(2) NOT NULL,
+  `book_stock` int(2) NOT NULL DEFAULT 0,
   `insert_date` date DEFAULT NULL,
   `update_date` date DEFAULT NULL,
   `delete_date` date DEFAULT NULL
@@ -48,36 +48,7 @@ INSERT INTO `book` (`ID`, `book_num`, `bookTitle`, `author`, `published`, `statu
 (10, 48044301, 'Malboro', 'Black', '2024-11-14', 'Available', 0, '2024-11-14', NULL, NULL),
 (14, 748485700038, '555', 'tuna', '2024-11-14', 'Available', 0, '2024-11-14', NULL, NULL),
 (16, 31212121, '222', '111', '2024-11-15', 'Available', 0, '2024-11-15', NULL, NULL),
-(21, 3241414111, 'only', 'lee hi', '2024-11-15', 'Available', 1, '2024-11-15', '2024-11-15', NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `book_transactions`
---
-
-CREATE TABLE `book_transactions` (
-  `transaction_id` int(11) NOT NULL,
-  `Book_id` int(11) NOT NULL,
-  `book_num` bigint(100) DEFAULT NULL,
-  `user_name` varchar(11) DEFAULT NULL,
-  `issue_date` date DEFAULT NULL,
-  `borrow_date` date DEFAULT NULL,
-  `return_date` date DEFAULT NULL,
-  `delete_date` date DEFAULT NULL,
-  `status` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `book_transactions`
---
-
-INSERT INTO `book_transactions` (`transaction_id`, `Book_id`, `book_num`, `user_name`, `issue_date`, `borrow_date`, `return_date`, `delete_date`, `status`) VALUES
-(6, 0, 3241414111, 'me', '2024-11-15', '2024-11-15', NULL, NULL, 'Borrowed'),
-(9, 0, 3241414111, 'me', '2024-11-15', '2024-11-15', NULL, NULL, 'Borrowed'),
-(10, 0, 3241414111, 'you', '2024-11-15', '2024-11-15', NULL, NULL, 'Borrowed'),
-(11, 0, 3241414111, 'ishowmeat', '2024-11-15', '2024-11-15', NULL, NULL, 'Borrowed'),
-(12, 0, 3241414111, 'darwin', '2024-11-15', '2024-11-15', NULL, NULL, 'Borrowed');
+(17, 33334, 'only', 'lee hi', '2024-11-15', 'Available', 0, '2024-11-15', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -118,14 +89,6 @@ ALTER TABLE `book`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indexes for table `book_transactions`
---
-ALTER TABLE `book_transactions`
-  ADD PRIMARY KEY (`transaction_id`),
-  ADD KEY `ID` (`Book_id`),
-  ADD KEY `Book_id` (`Book_id`);
-
---
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -141,13 +104,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `book`
 --
 ALTER TABLE `book`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
-
---
--- AUTO_INCREMENT for table `book_transactions`
---
-ALTER TABLE `book_transactions`
-  MODIFY `transaction_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `users`
