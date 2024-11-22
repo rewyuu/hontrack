@@ -31,7 +31,7 @@ namespace Hontrack_library
             Status.ReadOnly = true;
             borrowDate.ReadOnly = true;
             bookTitle.ReadOnly = true;
-           // ReturnDueText.Text = "yyyy-mm-dd";
+            ReturnDueText.ReadOnly = true;
         }
 
         private void RefreshTimer_Tick(object sender, EventArgs e)
