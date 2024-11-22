@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 15, 2024 at 03:45 AM
+-- Generation Time: Nov 22, 2024 at 11:05 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -34,7 +34,7 @@ CREATE TABLE `book` (
   `author` varchar(50) DEFAULT NULL,
   `published` date DEFAULT NULL,
   `status` varchar(50) DEFAULT NULL,
-  `book_stock` int(2) NOT NULL DEFAULT 0,
+  `book_stock` int(2) NOT NULL,
   `insert_date` date DEFAULT NULL,
   `update_date` date DEFAULT NULL,
   `delete_date` date DEFAULT NULL
@@ -45,10 +45,40 @@ CREATE TABLE `book` (
 --
 
 INSERT INTO `book` (`ID`, `book_num`, `bookTitle`, `author`, `published`, `status`, `book_stock`, `insert_date`, `update_date`, `delete_date`) VALUES
-(10, 48044301, 'Malboro', 'Black', '2024-11-14', 'Available', 0, '2024-11-14', NULL, NULL),
-(14, 748485700038, '555', 'tuna', '2024-11-14', 'Available', 0, '2024-11-14', NULL, NULL),
-(16, 31212121, '222', '111', '2024-11-15', 'Available', 0, '2024-11-15', NULL, NULL),
-(17, 33334, 'only', 'lee hi', '2024-11-15', 'Available', 0, '2024-11-15', NULL, NULL);
+(14, 748485700038, '555', 'tuna', '2024-11-14', 'Available', 9, '2024-11-14', '2024-11-22', NULL),
+(16, 31212121, '222', '111', '2024-11-15', 'Available', 1, '2024-11-15', '2024-11-22', NULL),
+(21, 3241414111, 'only', 'lee hi', '2024-11-15', 'Available', 1, '2024-11-15', '2024-11-22', NULL),
+(22, 748485700038, '555', 'tuna', '2024-11-14', 'Available', 9, '2024-11-18', '2024-11-22', NULL),
+(23, 4807770270024, 'lucky me', 'chicken mami', '2024-11-18', 'Available', 2, '2024-11-18', '2024-11-22', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `book_transactions`
+--
+
+CREATE TABLE `book_transactions` (
+  `transaction_id` int(11) NOT NULL,
+  `ID` int(11) NOT NULL,
+  `bookTitle` varchar(50) DEFAULT NULL,
+  `book_num` bigint(100) DEFAULT NULL,
+  `user_name` varchar(11) DEFAULT NULL,
+  `issue_date` date DEFAULT NULL,
+  `borrow_date` datetime DEFAULT NULL,
+  `return_due` datetime DEFAULT NULL,
+  `return_date` datetime DEFAULT NULL,
+  `delete_date` date DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `book_transactions`
+--
+
+INSERT INTO `book_transactions` (`transaction_id`, `ID`, `bookTitle`, `book_num`, `user_name`, `issue_date`, `borrow_date`, `return_due`, `return_date`, `delete_date`, `status`) VALUES
+(36, 0, 'lucky me', 4807770270024, 'bruno mars', '2024-11-22', '2024-11-22 16:09:05', '2024-11-22 16:08:55', NULL, NULL, 'Borrowed'),
+(37, 0, 'lucky me', 4807770270024, 'bruno mars', '2024-11-22', '2024-11-22 16:09:20', '2024-11-23 16:08:55', NULL, NULL, 'Borrowed'),
+(38, 0, 'lucky me', 4807770270024, 'lady gaga', '2024-11-22', '2024-11-22 16:17:38', '2024-11-20 16:17:23', NULL, NULL, 'Borrowed');
 
 -- --------------------------------------------------------
 
@@ -75,8 +105,7 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`ID`, `fullname`, `username`, `password`, `usertype`, `register_date`, `insert_date`, `update_date`, `delete_date`) VALUES
 (1, 'John Doe', 'Admin', '@Admin123', 'Administrator', '2024-11-14', NULL, NULL, NULL),
 (2, 'nigga tron', 'megatron', '@Kantotsahig1', 'Administrator', '2024-11-14', '2024-11-14', NULL, NULL),
-(4, 'lee min ho', 'only', '@GlobeAtHome1', 'Administrator', '2024-11-14', '2024-11-14', '2024-11-14', NULL),
-(6, 'Carl Jamero', 'Angelo', '!S3xdorrin', 'Administrator', '2024-11-14', '2024-11-14', NULL, NULL);
+(4, 'lee min ho', 'only', '@GlobeAtHome1', 'Administrator', '2024-11-14', '2024-11-14', '2024-11-14', NULL);
 
 --
 -- Indexes for dumped tables
@@ -87,6 +116,15 @@ INSERT INTO `users` (`ID`, `fullname`, `username`, `password`, `usertype`, `regi
 --
 ALTER TABLE `book`
   ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `book_transactions`
+--
+ALTER TABLE `book_transactions`
+  ADD PRIMARY KEY (`transaction_id`),
+  ADD KEY `ID` (`ID`),
+  ADD KEY `Book_id` (`ID`),
+  ADD KEY `ID_2` (`ID`);
 
 --
 -- Indexes for table `users`
@@ -104,13 +142,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `book`
 --
 ALTER TABLE `book`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT for table `book_transactions`
+--
+ALTER TABLE `book_transactions`
+  MODIFY `transaction_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
