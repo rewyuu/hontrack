@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 28, 2024 at 07:47 PM
+-- Generation Time: Nov 28, 2024 at 08:12 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -67,7 +67,7 @@ CREATE TABLE `book_transactions` (
   `ID` int(11) NOT NULL,
   `bookTitle` varchar(50) DEFAULT NULL,
   `book_num` bigint(100) DEFAULT NULL,
-  `user_name` varchar(11) DEFAULT NULL,
+  `user_name` varchar(100) DEFAULT NULL,
   `issue_date` date DEFAULT NULL,
   `borrow_date` datetime DEFAULT NULL,
   `return_due` datetime DEFAULT NULL,
