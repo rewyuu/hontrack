@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2024 at 11:37 AM
+-- Generation Time: Dec 02, 2024 at 04:26 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -68,30 +68,30 @@ CREATE TABLE `tbl_booktransac` (
   `bookTitle` varchar(100) NOT NULL,
   `borrowerName` varchar(50) NOT NULL,
   `borrowDate` datetime DEFAULT NULL,
+  `borrowStatus` enum('Returned','Borrowed') NOT NULL,
   `returnDue` datetime DEFAULT NULL,
   `returnDate` datetime DEFAULT NULL,
-  `deleteDate` datetime DEFAULT NULL,
-  `Status` varchar(50) DEFAULT NULL
+  `deleteDate` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tbl_booktransac`
 --
 
-INSERT INTO `tbl_booktransac` (`transac_id`, `bookISBN`, `bookTitle`, `borrowerName`, `borrowDate`, `returnDue`, `returnDate`, `deleteDate`, `Status`) VALUES
-(1, 9780316440882, 'Jade City', 'kayle', '2024-11-30 21:48:35', '2024-11-30 21:48:11', NULL, NULL, 'Borrowed'),
-(2, 9781720193869, 'The Sword of Kaigen', 'charlie', '2024-11-30 22:18:52', '2024-11-30 22:18:34', '2024-11-30 22:20:07', NULL, 'Returned'),
-(3, 9781720193869, 'The Sword of Kaigen', 'ykim', '2024-11-30 22:27:50', '2024-11-30 22:27:43', '2024-11-30 22:41:26', NULL, 'Returned'),
-(4, 9780316469050, 'Ruination: A League of Legends Novel', 'skz', '2024-12-01 21:48:29', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(5, 9781720193869, 'The Sword of Kaigen', 'skz', '2024-12-01 21:48:33', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(6, 9781635575637, 'Piranesi', 'skz', '2024-12-01 21:48:38', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(7, 9780356511528, 'The Gutter Prayer', 'skz', '2024-12-01 21:48:42', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(8, 9780345497512, 'The City & The City', 'skz', '2024-12-01 21:48:46', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(9, 9780316440882, 'Jade City', 'skz', '2024-12-01 21:48:50', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(10, 9781534430990, 'This Is How You Lose The War', 'skz', '2024-12-01 21:48:54', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(11, 9780593873359, 'Blood Over Bright Haven', 'skz', '2024-12-01 21:48:58', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(12, 9781728297866, 'This Ravenous Fate', 'skz', '2024-12-01 21:49:02', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(13, 9781645660989, 'Metal From Heaven', 'skz', '2024-12-01 21:49:06', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed');
+INSERT INTO `tbl_booktransac` (`transac_id`, `bookISBN`, `bookTitle`, `borrowerName`, `borrowDate`, `borrowStatus`, `returnDue`, `returnDate`, `deleteDate`) VALUES
+(1, 9780316440882, 'Jade City', 'kayle', '2024-11-30 21:48:35', 'Returned', '2024-11-30 21:48:11', NULL, NULL),
+(2, 9781720193869, 'The Sword of Kaigen', 'charlie', '2024-11-30 22:18:52', 'Returned', '2024-11-30 22:18:34', '2024-11-30 22:20:07', NULL),
+(3, 9781720193869, 'The Sword of Kaigen', 'ykim', '2024-11-30 22:27:50', 'Returned', '2024-11-30 22:27:43', '2024-11-30 22:41:26', NULL),
+(4, 9780316469050, 'Ruination: A League of Legends Novel', 'skz', '2024-12-01 21:48:29', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(5, 9781720193869, 'The Sword of Kaigen', 'skz', '2024-12-01 21:48:33', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(6, 9781635575637, 'Piranesi', 'skz', '2024-12-01 21:48:38', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(7, 9780356511528, 'The Gutter Prayer', 'skz', '2024-12-01 21:48:42', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(8, 9780345497512, 'The City & The City', 'skz', '2024-12-01 21:48:46', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(9, 9780316440882, 'Jade City', 'skz', '2024-12-01 21:48:50', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(10, 9781534430990, 'This Is How You Lose The War', 'skz', '2024-12-01 21:48:54', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(11, 9780593873359, 'Blood Over Bright Haven', 'skz', '2024-12-01 21:48:58', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(12, 9781728297866, 'This Ravenous Fate', 'skz', '2024-12-01 21:49:02', 'Returned', '2024-12-01 21:47:48', NULL, NULL),
+(13, 9781645660989, 'Metal From Heaven', 'skz', '2024-12-01 21:49:06', 'Returned', '2024-12-01 21:47:48', NULL, NULL);
 
 -- --------------------------------------------------------
 
