@@ -425,6 +425,21 @@ namespace Hontrack_library
                 MessageBox.Show("Error: " + ex.Message + "\nStack Trace: " + ex.StackTrace, "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BQuantityTXT_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
     
 }

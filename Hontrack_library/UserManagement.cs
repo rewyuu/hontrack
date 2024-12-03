@@ -409,5 +409,15 @@ namespace Hontrack_library
         {
             clearfield();
         }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addEmployee_id_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

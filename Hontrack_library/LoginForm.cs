@@ -121,5 +121,20 @@ namespace Hontrack_library
             PasswordInput.PasswordChar = showpass.Checked ? '\0' : '*';
 
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

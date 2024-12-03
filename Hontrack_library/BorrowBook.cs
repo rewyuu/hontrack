@@ -47,6 +47,8 @@ namespace Hontrack_library
             IDTextBox.Clear();
             BookTitle.Clear();
             Author.Clear();
+            BQuantity.Clear();
+            Status.Clear();
         }
 
      
@@ -278,6 +280,16 @@ namespace Hontrack_library
             {
                 MessageBox.Show("Error: " + ex.Message + "\nStack Trace: " + ex.StackTrace, "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void ReturnDue_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
