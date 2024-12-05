@@ -1,10 +1,9 @@
-@ -0,0 +1,184 @@
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2024 at 11:37 AM
+-- Generation Time: Dec 05, 2024 at 07:38 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -33,6 +32,7 @@ CREATE TABLE `tbl_book` (
   `bookTitle` varchar(100) NOT NULL,
   `bookISBN` bigint(13) DEFAULT NULL,
   `bookAuthor` varchar(50) NOT NULL,
+  `bookGenre` varchar(50) NOT NULL,
   `datePublished` date DEFAULT NULL,
   `bookStatus` enum('available','outofstock') NOT NULL DEFAULT 'available',
   `bookStock` int(4) DEFAULT NULL,
@@ -45,17 +45,17 @@ CREATE TABLE `tbl_book` (
 -- Dumping data for table `tbl_book`
 --
 
-INSERT INTO `tbl_book` (`ID`, `bookTitle`, `bookISBN`, `bookAuthor`, `datePublished`, `bookStatus`, `bookStock`, `insertDate`, `updateDate`, `deleteDate`) VALUES
-(1, 'Ruination: A League of Legends Novel', 9780316469050, 'Anthony Reynolds', '2022-09-06', 'available', 98, '2024-11-29', NULL, NULL),
-(2, 'The Sword of Kaigen', 9781720193869, 'M.L. Wang', '2019-02-19', 'available', 99, '2024-11-29', NULL, NULL),
-(3, 'Piranesi', 9781635575637, 'Susanna Clarke', '2020-09-15', 'available', 99, '2024-11-29', NULL, NULL),
-(4, 'The Gutter Prayer', 9780356511528, 'Gareth Hanrahan', '2019-01-17', 'available', 98, '2024-11-29', NULL, NULL),
-(5, 'The City & The City', 9780345497512, 'China Miéville', '2009-05-26', 'available', 99, '2024-11-29', NULL, NULL),
-(6, 'Jade City', 9780316440882, 'Fonda Lee', '2018-06-26', 'available', 98, '2024-11-29', NULL, NULL),
-(7, 'This Is How You Lose The War', 9781534430990, 'Amal El-Mohtar', '2019-07-16', 'available', 98, '2024-11-29', NULL, NULL),
-(8, 'Blood Over Bright Haven', 9780593873359, 'M.L. Wang', '2024-10-29', 'available', 99, '2024-11-29', NULL, NULL),
-(9, 'This Ravenous Fate', 9781728297866, 'Hayley Dennings', '2024-08-06', 'available', 99, '2024-11-29', NULL, NULL),
-(10, 'Metal From Heaven', 9781645660989, 'August Clarke', '2024-10-22', 'available', 98, '2024-11-29', NULL, NULL);
+INSERT INTO `tbl_book` (`ID`, `bookTitle`, `bookISBN`, `bookAuthor`, `bookGenre`, `datePublished`, `bookStatus`, `bookStock`, `insertDate`, `updateDate`, `deleteDate`) VALUES
+(1, 'Ruination: A League of Legends Novel', 9780316469050, 'Anthony Reynolds', 'Fiction, Adventure', '2022-09-06', 'available', 98, '2024-11-29', NULL, NULL),
+(2, 'The Sword of Kaigen', 9781720193869, 'M.L. Wang', 'Fiction, Military', '2019-02-19', 'available', 99, '2024-11-29', NULL, NULL),
+(3, 'Piranesi', 9781635575637, 'Susanna Clarke', 'Fiction, Mystery', '2020-09-15', 'available', 99, '2024-11-29', NULL, NULL),
+(4, 'The Gutter Prayer', 9780356511528, 'Gareth Hanrahan', 'Fiction, Dark Fantasy', '2019-01-17', 'available', 98, '2024-11-29', NULL, NULL),
+(5, 'The City & The City', 9780345497512, 'China Miéville', 'Sci-Fi, Mystery', '2009-05-26', 'available', 99, '2024-11-29', NULL, NULL),
+(6, 'Jade City', 9780316440882, 'Fonda Lee', 'Fiction, Urban Fantasy', '2018-06-26', 'available', 98, '2024-11-29', NULL, NULL),
+(7, 'This Is How You Lose The War', 9781534430990, 'Amal El-Mohtar', 'Sci-Fi, Romance', '2019-07-16', 'available', 98, '2024-11-29', NULL, NULL),
+(8, 'Blood Over Bright Haven', 9780593873359, 'M.L. Wang', 'Fiction, Adventure', '2024-10-29', 'available', 99, '2024-11-29', NULL, NULL),
+(9, 'This Ravenous Fate', 9781728297866, 'Hayley Dennings', 'Fiction, Horror', '2024-08-06', 'available', 99, '2024-11-29', NULL, NULL),
+(10, 'Metal From Heaven', 9781645660989, 'August Clarke', 'Sci-Fi, Thriller', '2024-10-22', 'available', 98, '2024-11-29', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -80,19 +80,19 @@ CREATE TABLE `tbl_booktransac` (
 --
 
 INSERT INTO `tbl_booktransac` (`transac_id`, `bookISBN`, `bookTitle`, `borrowerName`, `borrowDate`, `returnDue`, `returnDate`, `deleteDate`, `Status`) VALUES
-(1, 9780316440882, 'Jade City', 'kayle', '2024-11-30 21:48:35', '2024-11-30 21:48:11', NULL, NULL, 'Borrowed'),
-(2, 9781720193869, 'The Sword of Kaigen', 'charlie', '2024-11-30 22:18:52', '2024-11-30 22:18:34', '2024-11-30 22:20:07', NULL, 'Returned'),
-(3, 9781720193869, 'The Sword of Kaigen', 'ykim', '2024-11-30 22:27:50', '2024-11-30 22:27:43', '2024-11-30 22:41:26', NULL, 'Returned'),
-(4, 9780316469050, 'Ruination: A League of Legends Novel', 'skz', '2024-12-01 21:48:29', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(5, 9781720193869, 'The Sword of Kaigen', 'skz', '2024-12-01 21:48:33', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(6, 9781635575637, 'Piranesi', 'skz', '2024-12-01 21:48:38', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(7, 9780356511528, 'The Gutter Prayer', 'skz', '2024-12-01 21:48:42', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(8, 9780345497512, 'The City & The City', 'skz', '2024-12-01 21:48:46', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(9, 9780316440882, 'Jade City', 'skz', '2024-12-01 21:48:50', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(10, 9781534430990, 'This Is How You Lose The War', 'skz', '2024-12-01 21:48:54', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(11, 9780593873359, 'Blood Over Bright Haven', 'skz', '2024-12-01 21:48:58', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(12, 9781728297866, 'This Ravenous Fate', 'skz', '2024-12-01 21:49:02', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed'),
-(13, 9781645660989, 'Metal From Heaven', 'skz', '2024-12-01 21:49:06', '2024-12-01 21:47:48', NULL, NULL, 'Borrowed');
+(1, 9780316440882, 'Jade City', 'kayle', '2024-11-30 21:48:35', '2024-11-30 21:48:11', NULL, NULL, ''),
+(2, 9781720193869, 'The Sword of Kaigen', 'charlie', '2024-11-30 22:18:52', '2024-11-30 22:18:34', '2024-11-30 22:20:07', NULL, ''),
+(3, 9781720193869, 'The Sword of Kaigen', 'ykim', '2024-11-30 22:27:50', '2024-11-30 22:27:43', '2024-11-30 22:41:26', NULL, ''),
+(4, 9780316469050, 'Ruination: A League of Legends Novel', 'skz', '2024-12-01 21:48:29', '2024-12-01 21:47:48', NULL, NULL, ''),
+(5, 9781720193869, 'The Sword of Kaigen', 'skz', '2024-12-01 21:48:33', '2024-12-01 21:47:48', NULL, NULL, ''),
+(6, 9781635575637, 'Piranesi', 'skz', '2024-12-01 21:48:38', '2024-12-01 21:47:48', NULL, NULL, ''),
+(7, 9780356511528, 'The Gutter Prayer', 'skz', '2024-12-01 21:48:42', '2024-12-01 21:47:48', NULL, NULL, ''),
+(8, 9780345497512, 'The City & The City', 'skz', '2024-12-01 21:48:46', '2024-12-01 21:47:48', NULL, NULL, ''),
+(9, 9780316440882, 'Jade City', 'skz', '2024-12-01 21:48:50', '2024-12-01 21:47:48', NULL, NULL, ''),
+(10, 9781534430990, 'This Is How You Lose The War', 'skz', '2024-12-01 21:48:54', '2024-12-01 21:47:48', NULL, NULL, ''),
+(11, 9780593873359, 'Blood Over Bright Haven', 'skz', '2024-12-01 21:48:58', '2024-12-01 21:47:48', NULL, NULL, ''),
+(12, 9781728297866, 'This Ravenous Fate', 'skz', '2024-12-01 21:49:02', '2024-12-01 21:47:48', NULL, NULL, ''),
+(13, 9781645660989, 'Metal From Heaven', 'skz', '2024-12-01 21:49:06', '2024-12-01 21:47:48', NULL, NULL, '');
 
 -- --------------------------------------------------------
 
