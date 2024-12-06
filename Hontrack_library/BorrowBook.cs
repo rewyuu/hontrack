@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 using ZXing;
 
+
 namespace Hontrack_library
 {
     public partial class BorrowBook : UserControl
@@ -15,6 +16,9 @@ namespace Hontrack_library
        
         string connect = "server=127.0.0.1; user=root; database=hontrack; password=";
         private Timer refreshTimer; // Declare Timer here
+        private FilterInfoCollection filterInfoCollection;
+        private VideoCaptureDevice videoCaptureDevice;
+        private bool isCameraRunning = false;
 
         public BorrowBook()
         {
@@ -24,36 +28,181 @@ namespace Hontrack_library
 
 
             // Initialize and start the timer to refresh every 1 second
-            refreshTimer = new Timer();
-            refreshTimer.Interval = 5000; // 1 second
-            refreshTimer.Tick += RefreshTimer_Tick; // Event handler
+         
+
+            filterInfoCollection = new FilterInfoCollection(FilterCategory.VideoInputDevice);
+
+            if (filterInfoCollection != null && filterInfoCollection.Count > 0)
+            {
+                foreach (FilterInfo device in filterInfoCollection)
+                {
+                    Camera.Items.Add(device.Name);
+                }
+                Camera.SelectedIndex = 0;
+            }
+            else
+            {
+                MessageBox.Show("No camera devices found.");
+            }
 
             IDTextBox.ReadOnly = true;
             BookTitle.ReadOnly = true;
             Author.ReadOnly = true;
             BQuantity.ReadOnly = true;
             Status.ReadOnly = true;
+            bookGenre.ReadOnly = true;
+            bookCondition.DropDownStyle =  ComboBoxStyle.DropDownList;
+            Camera.DropDownStyle = ComboBoxStyle.DropDownList;
            
         }
 
-        private void RefreshTimer_Tick(object sender, EventArgs e)
-        {
-            // Refresh the book data every second
-            displayBookData();
-        }
-
+       
         private void ClearBtn_Click(object sender, EventArgs e)
         {
-            IDTextBox.Clear();
-            BookTitle.Clear();
-            Author.Clear();
-            BQuantity.Clear();
-            Status.Clear();
+           clearField();
         }
 
-     
 
-      
+        private void StartBtn_Click(object sender, EventArgs e)
+        {
+            if (!isCameraRunning)
+            {
+                StartCamera();
+            }
+            else
+            {
+                StopCamera();
+            }
+        }
+
+        private void StartCamera()
+        {
+            if (filterInfoCollection.Count > 0)
+            {
+                StopCamera();
+
+                videoCaptureDevice = new VideoCaptureDevice(filterInfoCollection[Camera.SelectedIndex].MonikerString);
+
+
+                if (videoCaptureDevice.VideoCapabilities.Length > 0)
+                {
+                    var highestResolution = videoCaptureDevice.VideoCapabilities
+                        .OrderByDescending(vc => vc.FrameSize.Width * vc.FrameSize.Height)
+                        .First();
+                    videoCaptureDevice.VideoResolution = highestResolution;
+                }
+
+                videoCaptureDevice.NewFrame += VideoCaptureDevice_NewFrame;
+                videoCaptureDevice.Start();
+                isCameraRunning = true;
+                StartBtn.Text = "Stop";
+            }
+            else
+            {
+                MessageBox.Show("No camera selected.");
+            }
+        }
+
+        private void StopCamera()
+        {
+            if (videoCaptureDevice != null && videoCaptureDevice.IsRunning)
+            {
+                videoCaptureDevice.SignalToStop();
+                videoCaptureDevice.WaitForStop();
+                videoCaptureDevice.NewFrame -= VideoCaptureDevice_NewFrame;
+                isCameraRunning = false;
+                StartBtn.Text = "Start";
+
+                // Set the PictureBox to a blank (black) image
+                CameraFrame.Image = new Bitmap(CameraFrame.Width, CameraFrame.Height);
+                using (Graphics g = Graphics.FromImage(CameraFrame.Image))
+                {
+                    g.Clear(Color.Black); // Fill the image with black
+                }
+            }
+        }
+
+        private void VideoCaptureDevice_NewFrame(object sender, AForge.Video.NewFrameEventArgs eventArgs)
+        {
+            Bitmap bitmap = (Bitmap)eventArgs.Frame.Clone();
+            BarcodeReader reader = new BarcodeReader();
+
+            Bitmap resizedBitmap = new Bitmap(bitmap, new Size(640, 480));
+
+            var result = reader.Decode(resizedBitmap);
+            if (result != null && !string.IsNullOrEmpty(result.Text))
+            {
+                string scannedBarcode = result.Text;
+
+                // Ensure barcode is processed only once
+                if (IDTextBox.InvokeRequired)
+                {
+                    IDTextBox.Invoke(new MethodInvoker(delegate
+                    {
+                        if (IDTextBox.Text != scannedBarcode)
+                        {
+                            IDTextBox.Text = scannedBarcode;
+                            FetchBookDetails(scannedBarcode); // Call the method to fetch details
+                        }
+                    }));
+                }
+                else
+                {
+                    if (IDTextBox.Text != scannedBarcode)
+                    {
+                        IDTextBox.Text = scannedBarcode;
+                        FetchBookDetails(scannedBarcode);
+                    }
+                }
+            }
+
+            CameraFrame.Image = resizedBitmap;
+        }
+
+
+        private void FetchBookDetails(string barcode)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connect))
+            {
+                try
+                {
+                    conn.Open();
+
+                    string query = "SELECT bookTitle, bookAuthor, bookStock, bookStatus,bookCondition FROM tbl_book WHERE bookISBN = @barcode";
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@barcode", barcode);
+
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            // Populate fields with book details
+                            BookTitle.Text = reader["bookTitle"].ToString();
+                            Author.Text = reader["bookAuthor"].ToString();
+                            BQuantity.Text = reader["bookStock"].ToString();
+                            Status.Text = reader["bookStatus"].ToString();
+                            bookCondition.Text = reader["bookCondition"].ToString();
+                        }
+                        else
+                        {
+                            // Clear fields and show an error if the book is not found
+                            ClearBtn_Click(null, null); // Clear all fields
+                            MessageBox.Show("No book registered with the scanned barcode.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error fetching book details: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+
+
+
+
+
         public void displayBookData()
         {
             BookData bookData = new BookData();
@@ -87,13 +236,16 @@ namespace Hontrack_library
             dataGridView1.AllowUserToAddRows = false;
 
             // Ensure correct column headers
-            dataGridView1.Columns[0].HeaderText = "ID";
-            dataGridView1.Columns[1].HeaderText = "Title";
-            dataGridView1.Columns[2].HeaderText = "Book Number";
-            dataGridView1.Columns[3].HeaderText = "Author";
+           // dataGridView1.Columns[0].HeaderText = "ID";
+            dataGridView1.Columns[0].HeaderText = "Title";
+            dataGridView1.Columns[1].HeaderText = "Book Number";
+            dataGridView1.Columns[2].HeaderText = "Author";
+            dataGridView1.Columns[3].HeaderText = "Genre";
             dataGridView1.Columns[4].HeaderText = "Published";
-            dataGridView1.Columns[5].HeaderText = "Status";
+            dataGridView1.Columns[5].HeaderText = "Status"; 
             dataGridView1.Columns[6].HeaderText = "Quantity";
+            dataGridView1.Columns[7].HeaderText = "Condition";
+          
 
 
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -106,13 +258,17 @@ namespace Hontrack_library
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-                BookID = (int)row.Cells[0].Value;  // Ensure the ID column is the first column
-                BookTitle.Text = row.Cells[1].Value.ToString();
-                IDTextBox.Text = row.Cells[2].Value.ToString();
+               // BookID = (int)row.Cells[0].Value;  // Ensure the ID column is the first column
+                BookTitle.Text = row.Cells[0].Value.ToString();
+                IDTextBox.Text = row.Cells[1].Value.ToString();
                
-                Author.Text = row.Cells[3].Value.ToString();
-                BQuantity.Text = row.Cells[6].Value.ToString();
+                Author.Text = row.Cells[2].Value.ToString();
+                bookGenre.Text = row.Cells[3].Value.ToString();
                 Status.Text = row.Cells[5].Value.ToString();
+                bookCondition.Text = row.Cells[6].Value.ToString();
+                BQuantity.Text = row.Cells[7].Value.ToString();
+          
+                
             }
         }
 
@@ -125,6 +281,8 @@ namespace Hontrack_library
             BQuantity.Clear();
             NameTXT.Clear();
             SearchBox.Clear();
+            bookCondition.SelectedIndex = -1;
+            bookGenre.Clear();
         }
 
         private void BorrowButton_Click(object sender, EventArgs e)
@@ -176,7 +334,7 @@ namespace Hontrack_library
                                         // If the stock reaches zero, set the status to 'Unavailable'
                                         if (newStock == 0)
                                         {
-                                            string updateStatusQuery = "UPDATE tbl_book SET bookStatus = 'Unavailable' WHERE bookISBN = @book_num";
+                                            string updateStatusQuery = "UPDATE tbl_book SET bookStatus = 'outofstock' WHERE bookISBN = @book_num";
                                             MySqlCommand updateStatusCmd = new MySqlCommand(updateStatusQuery, conn, transaction);
                                             updateStatusCmd.Parameters.AddWithValue("@book_num", IDTextBox.Text.Trim());
 
@@ -185,14 +343,16 @@ namespace Hontrack_library
 
                                         // Insert the transaction into the book_transaction table
                                         string insertTransactionQuery = @"
-    INSERT INTO tbl_booktransac (bookTitle, bookISBN,  Status,borrowerName, borrowDate,returnDue)
-    VALUES (@bookTitle, @book_num, 'Borrowed', @user_name, NOW(), @return_due)";
+    INSERT INTO tbl_booktransac (bookTitle, bookISBN,  Status,bookGenre,borrowerID, borrowDate,returnDue)
+    VALUES (@bookTitle, @book_num, 'Borrowed',@Genre ,@user_name, NOW(), @return_due)";
 
                                         MySqlCommand insertTransactionCmd = new MySqlCommand(insertTransactionQuery, conn, transaction);
                                         insertTransactionCmd.Parameters.AddWithValue("@bookTitle", BookTitle.Text.Trim());
                                         insertTransactionCmd.Parameters.AddWithValue("@book_num", IDTextBox.Text.Trim());
                                         insertTransactionCmd.Parameters.AddWithValue("@user_name", NameTXT.Text.Trim());
                                         insertTransactionCmd.Parameters.AddWithValue("@return_due", ReturnDue.Value);
+                                        insertTransactionCmd.Parameters.AddWithValue("@Genre", bookGenre.Text.Trim());
+
 
                                         insertTransactionCmd.ExecuteNonQuery();
 
@@ -291,5 +451,8 @@ namespace Hontrack_library
         {
 
         }
+
+       
+
     }
 }
