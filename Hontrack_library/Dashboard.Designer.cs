@@ -92,7 +92,7 @@ namespace Hontrack_library
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(297, 531);
+            this.panel2.Size = new System.Drawing.Size(334, 664);
             this.panel2.TabIndex = 1;
             this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
@@ -100,10 +100,10 @@ namespace Hontrack_library
             // 
             this.pictureBox8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox8.Image = global::Hontrack_library.Properties.Resources.log_out_btn;
-            this.pictureBox8.Location = new System.Drawing.Point(12, 497);
+            this.pictureBox8.Location = new System.Drawing.Point(14, 621);
             this.pictureBox8.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox8.Size = new System.Drawing.Size(48, 40);
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox8.TabIndex = 17;
             this.pictureBox8.TabStop = false;
@@ -112,10 +112,10 @@ namespace Hontrack_library
             // 
             this.pictureBox7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox7.Image = global::Hontrack_library.Properties.Resources.manage_users_btn;
-            this.pictureBox7.Location = new System.Drawing.Point(12, 371);
+            this.pictureBox7.Location = new System.Drawing.Point(14, 464);
             this.pictureBox7.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox7.Size = new System.Drawing.Size(48, 40);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox7.TabIndex = 16;
             this.pictureBox7.TabStop = false;
@@ -124,10 +124,10 @@ namespace Hontrack_library
             // 
             this.pictureBox6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox6.Image = global::Hontrack_library.Properties.Resources.book_inventory_btn;
-            this.pictureBox6.Location = new System.Drawing.Point(12, 327);
+            this.pictureBox6.Location = new System.Drawing.Point(14, 409);
             this.pictureBox6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox6.Size = new System.Drawing.Size(48, 40);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox6.TabIndex = 15;
             this.pictureBox6.TabStop = false;
@@ -136,10 +136,10 @@ namespace Hontrack_library
             // 
             this.pictureBox5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox5.Image = global::Hontrack_library.Properties.Resources.return_book_btn;
-            this.pictureBox5.Location = new System.Drawing.Point(12, 281);
+            this.pictureBox5.Location = new System.Drawing.Point(14, 351);
             this.pictureBox5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox5.Size = new System.Drawing.Size(48, 40);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 14;
             this.pictureBox5.TabStop = false;
@@ -148,10 +148,10 @@ namespace Hontrack_library
             // 
             this.pictureBox4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox4.Image = global::Hontrack_library.Properties.Resources.borrowing_history_btn;
-            this.pictureBox4.Location = new System.Drawing.Point(12, 235);
+            this.pictureBox4.Location = new System.Drawing.Point(14, 294);
             this.pictureBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox4.Size = new System.Drawing.Size(48, 40);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox4.TabIndex = 13;
             this.pictureBox4.TabStop = false;
@@ -161,10 +161,10 @@ namespace Hontrack_library
             // 
             this.pictureBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox3.Image = global::Hontrack_library.Properties.Resources.borrow_book_btn;
-            this.pictureBox3.Location = new System.Drawing.Point(12, 194);
+            this.pictureBox3.Location = new System.Drawing.Point(14, 242);
             this.pictureBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox3.Size = new System.Drawing.Size(48, 40);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 12;
             this.pictureBox3.TabStop = false;
@@ -173,10 +173,10 @@ namespace Hontrack_library
             // 
             this.pictureBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(43)))), ((int)(((byte)(47)))));
             this.pictureBox2.Image = global::Hontrack_library.Properties.Resources.dash_btn;
-            this.pictureBox2.Location = new System.Drawing.Point(12, 148);
+            this.pictureBox2.Location = new System.Drawing.Point(14, 185);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(43, 32);
+            this.pictureBox2.Size = new System.Drawing.Size(48, 40);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 9;
             this.pictureBox2.TabStop = false;
@@ -191,16 +191,16 @@ namespace Hontrack_library
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(297, 134);
+            this.panel1.Size = new System.Drawing.Size(334, 168);
             this.panel1.TabIndex = 8;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::Hontrack_library.Properties.Resources.user_img;
-            this.pictureBox1.Location = new System.Drawing.Point(95, 7);
+            this.pictureBox1.Location = new System.Drawing.Point(107, 9);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(115, 89);
+            this.pictureBox1.Size = new System.Drawing.Size(129, 111);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 2;
             this.pictureBox1.TabStop = false;
@@ -209,11 +209,11 @@ namespace Hontrack_library
             // 
             this.userLabel.AutoSize = true;
             this.userLabel.BackColor = System.Drawing.Color.Transparent;
-            this.userLabel.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.userLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.userLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(133)))), ((int)(((byte)(60)))));
-            this.userLabel.Location = new System.Drawing.Point(45, 98);
+            this.userLabel.Location = new System.Drawing.Point(51, 122);
             this.userLabel.Name = "userLabel";
-            this.userLabel.Size = new System.Drawing.Size(108, 26);
+            this.userLabel.Size = new System.Drawing.Size(129, 29);
             this.userLabel.TabIndex = 8;
             this.userLabel.Text = "Welcome,";
             this.userLabel.Click += new System.EventHandler(this.userLabel_Click);
@@ -227,15 +227,14 @@ namespace Hontrack_library
             this.RbButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.RbButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.RbButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.RbButton.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.RbButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RbButton.ForeColor = System.Drawing.Color.White;
-            this.RbButton.Location = new System.Drawing.Point(0, 230);
+            this.RbButton.Location = new System.Drawing.Point(14, 282);
             this.RbButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.RbButton.Name = "RbButton";
-            this.RbButton.Size = new System.Drawing.Size(291, 47);
+            this.RbButton.Size = new System.Drawing.Size(314, 59);
             this.RbButton.TabIndex = 7;
-            this.RbButton.Text = "     Return Book";
-            this.RbButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.RbButton.Text = "Return Book";
             this.RbButton.UseVisualStyleBackColor = false;
             this.RbButton.Click += new System.EventHandler(this.RbButton_Click);
             // 
@@ -248,15 +247,14 @@ namespace Hontrack_library
             this.BhButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.BhButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.BhButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BhButton.Font = new System.Drawing.Font("JetBrains Mono", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BhButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BhButton.ForeColor = System.Drawing.Color.White;
-            this.BhButton.Location = new System.Drawing.Point(0, 276);
+            this.BhButton.Location = new System.Drawing.Point(11, 338);
             this.BhButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BhButton.Name = "BhButton";
-            this.BhButton.Size = new System.Drawing.Size(294, 47);
+            this.BhButton.Size = new System.Drawing.Size(314, 76);
             this.BhButton.TabIndex = 8;
             this.BhButton.Text = "      Borrowing History";
-            this.BhButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.BhButton.UseVisualStyleBackColor = false;
             this.BhButton.Click += new System.EventHandler(this.BhButton_Click);
             // 
@@ -269,15 +267,14 @@ namespace Hontrack_library
             this.BbButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.BbButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.BbButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BbButton.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BbButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BbButton.ForeColor = System.Drawing.Color.White;
-            this.BbButton.Location = new System.Drawing.Point(0, 184);
+            this.BbButton.Location = new System.Drawing.Point(14, 235);
             this.BbButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BbButton.Name = "BbButton";
-            this.BbButton.Size = new System.Drawing.Size(297, 47);
+            this.BbButton.Size = new System.Drawing.Size(314, 59);
             this.BbButton.TabIndex = 6;
-            this.BbButton.Text = "     Borrow Book";
-            this.BbButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BbButton.Text = "Borrow Book";
             this.BbButton.UseVisualStyleBackColor = false;
             this.BbButton.Click += new System.EventHandler(this.BbButton_Click);
             // 
@@ -290,12 +287,12 @@ namespace Hontrack_library
             this.DbButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.DbButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.DbButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.DbButton.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.DbButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DbButton.ForeColor = System.Drawing.Color.White;
-            this.DbButton.Location = new System.Drawing.Point(-3, 138);
+            this.DbButton.Location = new System.Drawing.Point(-3, 172);
             this.DbButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.DbButton.Name = "DbButton";
-            this.DbButton.Size = new System.Drawing.Size(300, 47);
+            this.DbButton.Size = new System.Drawing.Size(338, 59);
             this.DbButton.TabIndex = 2;
             this.DbButton.Text = "Dashboard";
             this.DbButton.UseVisualStyleBackColor = false;
@@ -310,15 +307,14 @@ namespace Hontrack_library
             this.MuButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.MuButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.MuButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.MuButton.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MuButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MuButton.ForeColor = System.Drawing.Color.White;
-            this.MuButton.Location = new System.Drawing.Point(-3, 365);
+            this.MuButton.Location = new System.Drawing.Point(14, 464);
             this.MuButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.MuButton.Name = "MuButton";
-            this.MuButton.Size = new System.Drawing.Size(297, 47);
+            this.MuButton.Size = new System.Drawing.Size(314, 59);
             this.MuButton.TabIndex = 10;
-            this.MuButton.Text = "     Manage User";
-            this.MuButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.MuButton.Text = "Manage User";
             this.MuButton.UseVisualStyleBackColor = false;
             this.MuButton.Click += new System.EventHandler(this.MuButton_Click);
             // 
@@ -331,15 +327,14 @@ namespace Hontrack_library
             this.BiButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.BiButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.BiButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BiButton.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BiButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BiButton.ForeColor = System.Drawing.Color.White;
-            this.BiButton.Location = new System.Drawing.Point(-3, 320);
+            this.BiButton.Location = new System.Drawing.Point(14, 409);
             this.BiButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BiButton.Name = "BiButton";
-            this.BiButton.Size = new System.Drawing.Size(297, 47);
+            this.BiButton.Size = new System.Drawing.Size(314, 59);
             this.BiButton.TabIndex = 9;
-            this.BiButton.Text = "     Book Inventory";
-            this.BiButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BiButton.Text = "Book Inventory";
             this.BiButton.UseVisualStyleBackColor = false;
             this.BiButton.Click += new System.EventHandler(this.BiButton_Click);
             // 
@@ -352,15 +347,14 @@ namespace Hontrack_library
             this.LogoutBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.LogoutBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.LogoutBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.LogoutBtn.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LogoutBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LogoutBtn.ForeColor = System.Drawing.Color.White;
-            this.LogoutBtn.Location = new System.Drawing.Point(-3, 494);
+            this.LogoutBtn.Location = new System.Drawing.Point(14, 615);
             this.LogoutBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.LogoutBtn.Name = "LogoutBtn";
-            this.LogoutBtn.Size = new System.Drawing.Size(294, 37);
+            this.LogoutBtn.Size = new System.Drawing.Size(304, 46);
             this.LogoutBtn.TabIndex = 5;
-            this.LogoutBtn.Text = "     Log Out";
-            this.LogoutBtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.LogoutBtn.Text = "Log Out";
             this.LogoutBtn.UseVisualStyleBackColor = false;
             this.LogoutBtn.Click += new System.EventHandler(this.LogoutBtn_Click);
             // 
@@ -368,70 +362,70 @@ namespace Hontrack_library
             // 
             this.label3.Location = new System.Drawing.Point(0, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(89, 18);
+            this.label3.Size = new System.Drawing.Size(100, 22);
             this.label3.TabIndex = 11;
             // 
             // dashMain1
             // 
             this.dashMain1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
-            this.dashMain1.Location = new System.Drawing.Point(294, 0);
+            this.dashMain1.Location = new System.Drawing.Point(331, 0);
             this.dashMain1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dashMain1.Name = "dashMain1";
-            this.dashMain1.Size = new System.Drawing.Size(827, 531);
+            this.dashMain1.Size = new System.Drawing.Size(930, 664);
             this.dashMain1.TabIndex = 7;
             this.dashMain1.Load += new System.EventHandler(this.dashMain1_Load);
             // 
             // borrowBook1
             // 
             this.borrowBook1.BackColor = System.Drawing.Color.AliceBlue;
-            this.borrowBook1.Location = new System.Drawing.Point(294, 0);
+            this.borrowBook1.Location = new System.Drawing.Point(331, 0);
             this.borrowBook1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.borrowBook1.Name = "borrowBook1";
-            this.borrowBook1.Size = new System.Drawing.Size(821, 531);
+            this.borrowBook1.Size = new System.Drawing.Size(924, 664);
             this.borrowBook1.TabIndex = 6;
             // 
             // returnbook1
             // 
             this.returnbook1.BackColor = System.Drawing.Color.AliceBlue;
-            this.returnbook1.Location = new System.Drawing.Point(294, 0);
+            this.returnbook1.Location = new System.Drawing.Point(331, 0);
             this.returnbook1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.returnbook1.Name = "returnbook1";
-            this.returnbook1.Size = new System.Drawing.Size(821, 531);
+            this.returnbook1.Size = new System.Drawing.Size(924, 664);
             this.returnbook1.TabIndex = 5;
             // 
             // borrowingHistory1
             // 
             this.borrowingHistory1.BackColor = System.Drawing.Color.AliceBlue;
-            this.borrowingHistory1.Location = new System.Drawing.Point(294, 0);
+            this.borrowingHistory1.Location = new System.Drawing.Point(331, 0);
             this.borrowingHistory1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.borrowingHistory1.Name = "borrowingHistory1";
-            this.borrowingHistory1.Size = new System.Drawing.Size(821, 531);
+            this.borrowingHistory1.Size = new System.Drawing.Size(924, 664);
             this.borrowingHistory1.TabIndex = 4;
             // 
             // issueBook1
             // 
             this.issueBook1.BackColor = System.Drawing.Color.AliceBlue;
-            this.issueBook1.Location = new System.Drawing.Point(294, 0);
+            this.issueBook1.Location = new System.Drawing.Point(331, 0);
             this.issueBook1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.issueBook1.Name = "issueBook1";
-            this.issueBook1.Size = new System.Drawing.Size(821, 531);
+            this.issueBook1.Size = new System.Drawing.Size(924, 664);
             this.issueBook1.TabIndex = 3;
             // 
             // userManagement1
             // 
             this.userManagement1.BackColor = System.Drawing.Color.AliceBlue;
-            this.userManagement1.Location = new System.Drawing.Point(294, 0);
+            this.userManagement1.Location = new System.Drawing.Point(331, 0);
             this.userManagement1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.userManagement1.Name = "userManagement1";
-            this.userManagement1.Size = new System.Drawing.Size(821, 531);
+            this.userManagement1.Size = new System.Drawing.Size(924, 664);
             this.userManagement1.TabIndex = 2;
             // 
             // Dashboard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1118, 531);
+            this.ClientSize = new System.Drawing.Size(1258, 664);
             this.Controls.Add(this.dashMain1);
             this.Controls.Add(this.borrowBook1);
             this.Controls.Add(this.returnbook1);
