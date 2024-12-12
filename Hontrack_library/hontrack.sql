@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 12, 2024 at 09:09 AM
+-- Generation Time: Dec 10, 2024 at 10:48 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -59,7 +59,7 @@ INSERT INTO `tbl_book` (`ID`, `bookTitle`, `bookISBN`, `bookAuthor`, `datePublis
 (10, 'Metal From Heaven', 9781645660989, 'August Clarke', '2024-10-22', 'Sci-Fi, Thriller', 'Available', 98, 'New', '2024-11-29', '2024-12-06', NULL),
 (18, 'Backburner', 81274817421, 'Niki', '2024-12-07', 'Romance, Horror', 'Available', 8, 'Good', '2024-12-07', '2024-12-08', NULL),
 (19, 'I Love You So', 3124412, 'The Walters', '2024-12-07', 'Sad Romance', 'Available', 32, 'Good', '2024-12-07', '2024-12-08', NULL),
-(20, 'Cinnamon Girl', 4800119131581, 'Lana Del Rey', '2024-12-05', 'Fantasy, Fiction', 'Available', 1, '', '2024-12-07', '2024-12-12', NULL),
+(20, 'Hair Polish', 4800119131581, 'Stylex', '2024-12-05', 'Fantasy, Fiction', 'Available', 1, '', '2024-12-07', '2024-12-08', NULL),
 (21, '555 Tuna Caldereta', 748485700038, 'Century Pacifuc Food Inc', '2024-12-08', 'Fiction', 'Unavailable', 0, 'Fair', '2024-12-08', NULL, NULL);
 
 -- --------------------------------------------------------
@@ -88,11 +88,11 @@ CREATE TABLE `tbl_booktransac` (
 INSERT INTO `tbl_booktransac` (`transac_id`, `bookISBN`, `bookTitle`, `borrowerID`, `borrowDate`, `returnDue`, `returnDate`, `deleteDate`, `Status`, `bookGenre`) VALUES
 (17, 9781720193869, 'The Sword of Kaigen', 'a12353', '2024-12-06 19:03:46', '2024-12-06 19:03:38', '2024-12-08 01:44:51', NULL, 'Returned', 'Fiction, Military'),
 (18, 81274817421, 'Backburner', 'a123521', '2024-12-07 02:26:47', '2024-12-07 02:25:51', '2024-12-08 01:42:04', NULL, 'Returned', 'romance'),
-(19, 4800119131581, 'Cinnamon Girl', 'a4111234', '2024-12-07 02:55:03', '2024-12-07 02:53:28', '2024-12-12 13:39:32', NULL, 'Returned', 'Fantasy'),
+(19, 4800119131581, 'Hair Polish', 'a4111234', '2024-12-07 02:55:03', '2024-12-07 02:53:28', NULL, NULL, 'Borrowed', 'Fantasy'),
 (21, 9780316469050, 'Ruination: A League of Legends Novel', 'a104241231', '2024-12-31 00:00:00', '2025-01-15 00:00:00', '2024-12-08 01:28:26', NULL, 'Returned', 'Fiction, Adventure'),
 (22, 9780316469050, 'Ruination: A League of Legends Novel', 'a104241231', '2024-11-03 00:00:00', '2025-01-15 00:00:00', '2024-12-08 01:28:26', NULL, 'Returned', 'Fiction, Adventure'),
-(23, 4800119131581, 'Cinnamon Girl', 'a123411', '2024-12-07 20:40:32', '2024-12-07 20:40:17', '2024-12-12 13:39:29', NULL, 'Returned', 'Fantasy'),
-(24, 4800119131581, 'Cinnamon Girl', 'a13213', '2024-12-07 20:40:38', '2024-12-07 20:40:17', '2024-12-08 01:45:10', NULL, 'Returned', 'Fantasy'),
+(23, 4800119131581, 'Hair Polish', 'a123411', '2024-12-07 20:40:32', '2024-12-07 20:40:17', NULL, NULL, 'Borrowed', 'Fantasy'),
+(24, 4800119131581, 'Hair Polish', 'a13213', '2024-12-07 20:40:38', '2024-12-07 20:40:17', '2024-12-08 01:45:10', NULL, 'Returned', 'Fantasy'),
 (25, 9780316469050, 'Ruination: A League of Legends Novel', 'a123441', '2024-12-08 01:25:29', '2024-12-08 01:25:21', '2024-12-08 01:28:26', NULL, 'Returned', 'Fiction, Adventure'),
 (26, 9780345497512, 'The City & The City', 'a123412', '2024-12-08 01:51:05', '2024-12-08 01:50:44', NULL, NULL, 'Borrowed', 'Sci-Fi, Mystery'),
 (27, 748485700038, '555 Tuna Caldereta', 'a132512', '2024-12-08 15:38:36', '2024-12-08 15:33:43', NULL, NULL, 'Borrowed', 'Fiction');
@@ -121,8 +121,8 @@ CREATE TABLE `tbl_users` (
 --
 
 INSERT INTO `tbl_users` (`ID`, `fullname`, `username`, `password`, `usertype`, `accountStatus`, `regdate`, `insertdate`, `updatedate`, `deletedate`) VALUES
-(1, 'Felix Batumbakal', 'Admin123', '@Admin123', 'Librarian', 'Active', '2024-11-30', NULL, NULL, NULL),
-(2, 'Sebi Malupiton', 'smalupiton', '@iloveCAS143', 'Staff', 'Active', '2024-11-30', '2024-11-30', '2024-12-08', NULL),
+(1, 'John Doe', 'Admin', '@Admin123', 'Librarian', 'Active', '2024-11-30', NULL, NULL, NULL),
+(2, 'Cigarettes Afer Sex', 'ArticMonkeys', '@iloveCAS143', 'Staff', 'Suspended', '2024-11-30', '2024-11-30', '2024-12-08', NULL),
 (3, 'Twice', 'iloveTwice', '@ifwTwice9', 'Staff', 'Active', '2024-12-08', '2024-12-08', NULL, NULL),
 (4, 'Bibi', 'shibainu', '@ifwRakk1', 'Librarian', 'Active', '2024-12-08', '2024-12-08', '2024-12-08', NULL);
 

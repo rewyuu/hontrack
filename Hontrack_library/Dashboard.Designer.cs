@@ -229,12 +229,12 @@ namespace Hontrack_library
             this.RbButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.RbButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RbButton.ForeColor = System.Drawing.Color.White;
-            this.RbButton.Location = new System.Drawing.Point(14, 282);
+            this.RbButton.Location = new System.Drawing.Point(0, 288);
             this.RbButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.RbButton.Name = "RbButton";
-            this.RbButton.Size = new System.Drawing.Size(314, 59);
+            this.RbButton.Size = new System.Drawing.Size(327, 59);
             this.RbButton.TabIndex = 7;
-            this.RbButton.Text = "Return Book";
+            this.RbButton.Text = "   Return Book";
             this.RbButton.UseVisualStyleBackColor = false;
             this.RbButton.Click += new System.EventHandler(this.RbButton_Click);
             // 
@@ -247,12 +247,12 @@ namespace Hontrack_library
             this.BhButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.BhButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.BhButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BhButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BhButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BhButton.ForeColor = System.Drawing.Color.White;
-            this.BhButton.Location = new System.Drawing.Point(11, 338);
+            this.BhButton.Location = new System.Drawing.Point(0, 345);
             this.BhButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BhButton.Name = "BhButton";
-            this.BhButton.Size = new System.Drawing.Size(314, 76);
+            this.BhButton.Size = new System.Drawing.Size(331, 59);
             this.BhButton.TabIndex = 8;
             this.BhButton.Text = "      Borrowing History";
             this.BhButton.UseVisualStyleBackColor = false;
@@ -269,12 +269,12 @@ namespace Hontrack_library
             this.BbButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BbButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BbButton.ForeColor = System.Drawing.Color.White;
-            this.BbButton.Location = new System.Drawing.Point(14, 235);
+            this.BbButton.Location = new System.Drawing.Point(0, 230);
             this.BbButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BbButton.Name = "BbButton";
-            this.BbButton.Size = new System.Drawing.Size(314, 59);
+            this.BbButton.Size = new System.Drawing.Size(334, 59);
             this.BbButton.TabIndex = 6;
-            this.BbButton.Text = "Borrow Book";
+            this.BbButton.Text = "     Borrow Book";
             this.BbButton.UseVisualStyleBackColor = false;
             this.BbButton.Click += new System.EventHandler(this.BbButton_Click);
             // 
@@ -309,12 +309,12 @@ namespace Hontrack_library
             this.MuButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.MuButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MuButton.ForeColor = System.Drawing.Color.White;
-            this.MuButton.Location = new System.Drawing.Point(14, 464);
+            this.MuButton.Location = new System.Drawing.Point(-3, 456);
             this.MuButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.MuButton.Name = "MuButton";
-            this.MuButton.Size = new System.Drawing.Size(314, 59);
+            this.MuButton.Size = new System.Drawing.Size(334, 59);
             this.MuButton.TabIndex = 10;
-            this.MuButton.Text = "Manage User";
+            this.MuButton.Text = "     Manage User";
             this.MuButton.UseVisualStyleBackColor = false;
             this.MuButton.Click += new System.EventHandler(this.MuButton_Click);
             // 
@@ -329,12 +329,12 @@ namespace Hontrack_library
             this.BiButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BiButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BiButton.ForeColor = System.Drawing.Color.White;
-            this.BiButton.Location = new System.Drawing.Point(14, 409);
+            this.BiButton.Location = new System.Drawing.Point(-3, 400);
             this.BiButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BiButton.Name = "BiButton";
-            this.BiButton.Size = new System.Drawing.Size(314, 59);
+            this.BiButton.Size = new System.Drawing.Size(334, 59);
             this.BiButton.TabIndex = 9;
-            this.BiButton.Text = "Book Inventory";
+            this.BiButton.Text = "     Book Inventory";
             this.BiButton.UseVisualStyleBackColor = false;
             this.BiButton.Click += new System.EventHandler(this.BiButton_Click);
             // 
@@ -349,12 +349,12 @@ namespace Hontrack_library
             this.LogoutBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.LogoutBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LogoutBtn.ForeColor = System.Drawing.Color.White;
-            this.LogoutBtn.Location = new System.Drawing.Point(14, 615);
+            this.LogoutBtn.Location = new System.Drawing.Point(-3, 618);
             this.LogoutBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.LogoutBtn.Name = "LogoutBtn";
-            this.LogoutBtn.Size = new System.Drawing.Size(304, 46);
+            this.LogoutBtn.Size = new System.Drawing.Size(331, 46);
             this.LogoutBtn.TabIndex = 5;
-            this.LogoutBtn.Text = "Log Out";
+            this.LogoutBtn.Text = "   Log Out";
             this.LogoutBtn.UseVisualStyleBackColor = false;
             this.LogoutBtn.Click += new System.EventHandler(this.LogoutBtn_Click);
             // 

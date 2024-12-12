@@ -49,11 +49,14 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.refreshBtn = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.Refresh = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Refresh)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // searchBtn
@@ -76,21 +79,19 @@
             // 
             // UserNametxt
             // 
-            this.UserNametxt.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.UserNametxt.Location = new System.Drawing.Point(127, 172);
+            this.UserNametxt.Location = new System.Drawing.Point(127, 173);
             this.UserNametxt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.UserNametxt.Name = "UserNametxt";
-            this.UserNametxt.Size = new System.Drawing.Size(195, 24);
+            this.UserNametxt.Size = new System.Drawing.Size(195, 26);
             this.UserNametxt.TabIndex = 3;
             this.UserNametxt.TextChanged += new System.EventHandler(this.UserNametxt_TextChanged);
             // 
             // IDtxt
             // 
-            this.IDtxt.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IDtxt.Location = new System.Drawing.Point(127, 261);
             this.IDtxt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.IDtxt.Name = "IDtxt";
-            this.IDtxt.Size = new System.Drawing.Size(195, 24);
+            this.IDtxt.Size = new System.Drawing.Size(195, 26);
             this.IDtxt.TabIndex = 1;
             this.IDtxt.TextChanged += new System.EventHandler(this.IDtxt_TextChanged);
             // 
@@ -108,10 +109,10 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(3, 25);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(221, 29);
+            this.label1.Size = new System.Drawing.Size(204, 29);
             this.label1.TabIndex = 1;
             this.label1.Text = "Borrowing History";
             // 
@@ -161,9 +162,8 @@
             // 
             // endDatePicker
             // 
-            this.endDatePicker.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.endDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.endDatePicker.Location = new System.Drawing.Point(205, 492);
+            this.endDatePicker.Location = new System.Drawing.Point(205, 501);
             this.endDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.endDatePicker.Name = "endDatePicker";
             this.endDatePicker.Size = new System.Drawing.Size(145, 26);
@@ -174,7 +174,7 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(178, 494);
+            this.label7.Location = new System.Drawing.Point(178, 502);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(19, 25);
             this.label7.TabIndex = 29;
@@ -182,9 +182,8 @@
             // 
             // startDatePicker
             // 
-            this.startDatePicker.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.startDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.startDatePicker.Location = new System.Drawing.Point(20, 494);
+            this.startDatePicker.Location = new System.Drawing.Point(20, 502);
             this.startDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.startDatePicker.Name = "startDatePicker";
             this.startDatePicker.Size = new System.Drawing.Size(145, 26);
@@ -192,11 +191,10 @@
             // 
             // bookTitle
             // 
-            this.bookTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.bookTitle.Location = new System.Drawing.Point(127, 216);
             this.bookTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.bookTitle.Name = "bookTitle";
-            this.bookTitle.Size = new System.Drawing.Size(195, 24);
+            this.bookTitle.Size = new System.Drawing.Size(195, 26);
             this.bookTitle.TabIndex = 31;
             // 
             // label6
@@ -217,7 +215,7 @@
             this.PdfBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
             this.PdfBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(173)))), ((int)(((byte)(61)))));
             this.PdfBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.PdfBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PdfBtn.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PdfBtn.ForeColor = System.Drawing.Color.White;
             this.PdfBtn.Location = new System.Drawing.Point(22, 542);
             this.PdfBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -239,20 +237,18 @@
             // 
             // status
             // 
-            this.status.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.status.Location = new System.Drawing.Point(127, 404);
             this.status.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.status.Name = "status";
-            this.status.Size = new System.Drawing.Size(195, 24);
+            this.status.Size = new System.Drawing.Size(195, 26);
             this.status.TabIndex = 25;
             // 
             // returndate
             // 
-            this.returndate.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.returndate.Location = new System.Drawing.Point(127, 350);
             this.returndate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.returndate.Name = "returndate";
-            this.returndate.Size = new System.Drawing.Size(195, 24);
+            this.returndate.Size = new System.Drawing.Size(195, 26);
             this.returndate.TabIndex = 24;
             // 
             // label5
@@ -260,7 +256,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(9, 354);
+            this.label5.Location = new System.Drawing.Point(9, 355);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(91, 18);
             this.label5.TabIndex = 23;
@@ -268,11 +264,10 @@
             // 
             // borrowdate
             // 
-            this.borrowdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.borrowdate.Location = new System.Drawing.Point(127, 308);
             this.borrowdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.borrowdate.Name = "borrowdate";
-            this.borrowdate.Size = new System.Drawing.Size(195, 24);
+            this.borrowdate.Size = new System.Drawing.Size(195, 26);
             this.borrowdate.TabIndex = 22;
             // 
             // label4
@@ -310,37 +305,44 @@
             this.label3.TabIndex = 2;
             this.label3.Text = "School ID:";
             // 
-            // refreshBtn
-            // 
-            this.refreshBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(133)))), ((int)(((byte)(60)))));
-            this.refreshBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.refreshBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.refreshBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(173)))), ((int)(((byte)(61)))));
-            this.refreshBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.refreshBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.refreshBtn.ForeColor = System.Drawing.Color.White;
-            this.refreshBtn.Location = new System.Drawing.Point(413, 22);
-            this.refreshBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.refreshBtn.Name = "refreshBtn";
-            this.refreshBtn.Size = new System.Drawing.Size(111, 38);
-            this.refreshBtn.TabIndex = 28;
-            this.refreshBtn.Text = "Refresh";
-            this.refreshBtn.UseVisualStyleBackColor = false;
-            this.refreshBtn.Click += new System.EventHandler(this.refreshBtn_Click);
-            // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel1.Controls.Add(this.pictureBox1);
+            this.panel1.Controls.Add(this.Refresh);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.dataGridView1);
-            this.panel1.Controls.Add(this.refreshBtn);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel1.Location = new System.Drawing.Point(380, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(544, 664);
             this.panel1.TabIndex = 2;
+            // 
+            // Refresh
+            // 
+            this.Refresh.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.Refresh.Dock = System.Windows.Forms.DockStyle.Right;
+            this.Refresh.Image = global::Hontrack_library.Properties.Resources.icons8_refresh_50;
+            this.Refresh.Location = new System.Drawing.Point(463, 0);
+            this.Refresh.Name = "Refresh";
+            this.Refresh.Size = new System.Drawing.Size(77, 68);
+            this.Refresh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            this.Refresh.TabIndex = 28;
+            this.Refresh.TabStop = false;
+            this.Refresh.Click += new System.EventHandler(this.Refresh_Click_1);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Hontrack_library.Properties.Resources.icons8_sort_32;
+            this.pictureBox1.Location = new System.Drawing.Point(391, 1);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(66, 64);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 31;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // BorrowingHistory
             // 
@@ -357,6 +359,8 @@
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Refresh)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -378,12 +382,13 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox status;
         private System.Windows.Forms.TextBox searchBox;
-        private System.Windows.Forms.Button refreshBtn;
         private System.Windows.Forms.Button PdfBtn;
         private System.Windows.Forms.TextBox bookTitle;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.DateTimePicker startDatePicker;
         private System.Windows.Forms.DateTimePicker endDatePicker;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.PictureBox Refresh;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

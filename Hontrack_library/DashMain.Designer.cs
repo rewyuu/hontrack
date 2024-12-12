@@ -30,9 +30,9 @@ namespace Hontrack_library
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea9 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend9 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series9 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
@@ -281,10 +281,10 @@ namespace Hontrack_library
             this.filterDatePicker.Cursor = System.Windows.Forms.Cursors.Hand;
             this.filterDatePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.filterDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.filterDatePicker.Location = new System.Drawing.Point(523, 13);
+            this.filterDatePicker.Location = new System.Drawing.Point(526, 6);
             this.filterDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.filterDatePicker.Name = "filterDatePicker";
-            this.filterDatePicker.Size = new System.Drawing.Size(141, 25);
+            this.filterDatePicker.Size = new System.Drawing.Size(135, 25);
             this.filterDatePicker.TabIndex = 1;
             // 
             // genreComboBox
@@ -294,8 +294,7 @@ namespace Hontrack_library
             "All Genres",
             "Fiction",
             "Sci-Fi"});
-            this.genreComboBox.Location = new System.Drawing.Point(670, 13);
-            this.genreComboBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.genreComboBox.Location = new System.Drawing.Point(667, 7);
             this.genreComboBox.Name = "genreComboBox";
             this.genreComboBox.Size = new System.Drawing.Size(141, 28);
             this.genreComboBox.TabIndex = 3;
@@ -303,7 +302,7 @@ namespace Hontrack_library
             // applyFilterButton
             // 
             this.applyFilterButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.applyFilterButton.Location = new System.Drawing.Point(817, 12);
+            this.applyFilterButton.Location = new System.Drawing.Point(814, 7);
             this.applyFilterButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.applyFilterButton.Name = "applyFilterButton";
             this.applyFilterButton.Size = new System.Drawing.Size(93, 29);
@@ -315,18 +314,18 @@ namespace Hontrack_library
             // chart1
             // 
             this.chart1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea9.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea9);
+            legend9.Name = "Legend1";
+            this.chart1.Legends.Add(legend9);
             this.chart1.Location = new System.Drawing.Point(0, 45);
             this.chart1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bar;
-            series1.Legend = "Legend1";
-            series1.Name = "bookChart";
-            this.chart1.Series.Add(series1);
+            series9.ChartArea = "ChartArea1";
+            series9.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bar;
+            series9.Legend = "Legend1";
+            series9.Name = "bookChart";
+            this.chart1.Series.Add(series9);
             this.chart1.Size = new System.Drawing.Size(924, 400);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
@@ -344,9 +343,9 @@ namespace Hontrack_library
             // genreText
             // 
             this.genreText.AutoSize = true;
-            this.genreText.Font = new System.Drawing.Font("Century", 10F, System.Drawing.FontStyle.Bold);
-            this.genreText.ForeColor = System.Drawing.Color.White;
-            this.genreText.Location = new System.Drawing.Point(17, 18);
+            this.genreText.Font = new System.Drawing.Font("Century", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.genreText.ForeColor = System.Drawing.Color.Silver;
+            this.genreText.Location = new System.Drawing.Point(3, 0);
             this.genreText.Name = "genreText";
             this.genreText.Size = new System.Drawing.Size(72, 23);
             this.genreText.TabIndex = 4;

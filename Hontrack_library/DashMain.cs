@@ -245,6 +245,8 @@ namespace Hontrack_library
             }
         }
 
+
+
         private bool isLoadingChart = false;
         private bool isDisposed = false;
 
@@ -421,11 +423,16 @@ namespace Hontrack_library
 
         private void applyFilterButton_Click(object sender, EventArgs e)
         {
+            // Store the currently selected genre
             string selectedGenre = genreComboBox.SelectedItem?.ToString();
 
-
+            // Reload the chart
             LoadChart();
+
+            // Reload genres but retain the selection
             LoadGenres(selectedGenre);
+
+            // Notify the user
             MessageBox.Show("Filter applied successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
