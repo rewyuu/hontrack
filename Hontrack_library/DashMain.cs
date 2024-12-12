@@ -197,7 +197,7 @@ namespace Hontrack_library
                 );
             }
         }
-        private void LoadGenres(string selectedGenre = null)
+        private void LoadGenres(string selectedGenre = "All Genres")
         {
             try
             {
@@ -209,42 +209,37 @@ namespace Hontrack_library
                     {
                         using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
-                            // Clear and initialize the ComboBox
                             genreComboBox.Items.Clear();
                             genreComboBox.Items.Add("All Genres");
-
                             while (reader.Read())
                             {
-                                string genre = reader.GetString("bookGenre");
-                                genreComboBox.Items.Add(genre);
+                                genreComboBox.Items.Add(reader.GetString("bookGenre"));
                             }
                         }
                     }
                 }
 
                 // Configure the ComboBox
+              
                 genreComboBox.IntegralHeight = false;
-                genreComboBox.MaxDropDownItems = 5;
+                genreComboBox.MaxDropDownItems = 5;  // Set limit for visible items
+                                                     //  genreComboBox.DropDownHeight = 100;  // Adjust dropdown height for scroll bar
 
-                // Restore the previously selected genre
-                if (!string.IsNullOrEmpty(selectedGenre) && genreComboBox.Items.Contains(selectedGenre))
+
+                if (genreComboBox.Items.Contains(selectedGenre))
                 {
-                    genreComboBox.SelectedItem = selectedGenre;
+                    genreComboBox.SelectedItem = selectedGenre; // Select the specified genre
                 }
                 else
                 {
-                    genreComboBox.SelectedIndex = 0; // Default to "All Genres"
+                    genreComboBox.SelectedIndex = 0; // Default to "All Genres" if the genre is not found
                 }
-
-                // Update the TextBox with the selected genre
-                genreText.Text = genreComboBox.SelectedItem?.ToString();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error loading genres: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
 
 
         private bool isLoadingChart = false;
@@ -423,16 +418,10 @@ namespace Hontrack_library
 
         private void applyFilterButton_Click(object sender, EventArgs e)
         {
-            // Store the currently selected genre
-            string selectedGenre = genreComboBox.SelectedItem?.ToString();
+         
 
-            // Reload the chart
             LoadChart();
-
-            // Reload genres but retain the selection
-            LoadGenres(selectedGenre);
-
-            // Notify the user
+            LoadGenres();
             MessageBox.Show("Filter applied successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
