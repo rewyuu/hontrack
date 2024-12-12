@@ -17,6 +17,7 @@ using System.Diagnostics;
 using MySql.Data.MySqlClient;
 using System.Drawing;
 using Color = System.Drawing.Color;
+using System.Runtime.InteropServices.ComTypes;
 
 
 namespace Hontrack_library
@@ -31,9 +32,7 @@ namespace Hontrack_library
             InitializeComponent();
             displayBookData();
 
-            refreshTimer = new Timer();
-            refreshTimer.Interval = 5000; // 1 second
-            refreshTimer.Tick += RefreshTimer_Tick; // Event handler
+           
            
 
             IDtxt.ReadOnly = true;
@@ -41,23 +40,8 @@ namespace Hontrack_library
             UserNametxt.ReadOnly = true;    
             status.ReadOnly = true; 
             borrowdate.ReadOnly = true;
+           
             returndate.ReadOnly = true;
-        }
-
-       
-
-        private void RefreshTimer_Tick(object sender, EventArgs e)
-        {
-            // Refresh the book data every second
-            displayBookData();
-        }
-        
-        public void displayBookData()
-        {
-            BookTransaction bookData = new BookTransaction();
-            List<BookTransaction> listdata = bookData.BookListTransaction();
-            dataGridView1.Refresh();
-            dataGridView1.DataSource = listdata;
 
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
@@ -84,17 +68,40 @@ namespace Hontrack_library
             // Disable extra rows
             dataGridView1.AllowUserToAddRows = false;
 
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+        }
+
+
+
+
+
+        public void displayBookData()
+        {
+            BookTransaction bookData = new BookTransaction();
+            List<BookTransaction> listdata = bookData.BookListTransaction();
+            listdata = listdata.OrderByDescending(b => b.Borrow).ToList();
+
+            dataGridView1.Refresh();
+            dataGridView1.DataSource = listdata;
+
+            
+
             // Ensure correct column headers
-            dataGridView1.Columns[0].HeaderText = "ID";
+           // dataGridView1.Columns[0].HeaderText = "ID";
+            dataGridView1.Columns[0].HeaderText = "School ID";
             dataGridView1.Columns[1].HeaderText = "Title";
             dataGridView1.Columns[2].HeaderText = "Book Number";
-            dataGridView1.Columns[3].HeaderText = "User Name";
+            dataGridView1.Columns[3].HeaderText = "Genre";
+          
             dataGridView1.Columns[4].HeaderText = "Borrow Date";
             dataGridView1.Columns[5].HeaderText = "Return Date";
             dataGridView1.Columns[6].HeaderText = "Status";
 
+            dataGridView1.Columns[5].DefaultCellStyle.Format = "yyyy-MM-dd";
+            dataGridView1.Columns[6].DefaultCellStyle.Format = "yyyy-MM-dd";
 
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -104,14 +111,17 @@ namespace Hontrack_library
 
 
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-                
+                 UserNametxt.Text = row.Cells[0].Value.ToString();
                 bookTitle.Text = row.Cells[1].Value.ToString();
                 IDtxt.Text = row.Cells[2].Value.ToString();
+                
                
-                UserNametxt.Text = row.Cells[3].Value.ToString();
+              
                 borrowdate.Text = row.Cells[4].Value.ToString();
                 returndate.Text = row.Cells[5].Value.ToString();
                 status.Text = row.Cells[6].Value.ToString();
+
+
             }
         }
 
@@ -119,37 +129,83 @@ namespace Hontrack_library
 
         private void searchBtn_Click(object sender, EventArgs e)
         {
+            MySqlConnection conn = new MySqlConnection(connect);
+
             try
             {
-                string searchQuery = searchBox.Text.Trim(); // Assuming you have a TextBox named searchBox
-                BookTransaction bookData = new BookTransaction();
-                Console.WriteLine("Search Query: " + searchQuery); // Add this to log the search query
-
-
-                List<BookTransaction> filteredData = bookData.BookListTransaction(
-                 searchQuery
-                  
-                   
-                );
-
-                // Refresh the DataGridView
-                dataGridView1.Refresh();
-                dataGridView1.DataSource = filteredData;
-
-                if (filteredData.Count == 0)
+                // Open the connection if it's closed
+                if (conn.State == ConnectionState.Closed)
                 {
-                    MessageBox.Show("No records found for the specified search query.", "Search Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    conn.Open();
+
+                    // Create a DataTable to hold the search results
+                    using (DataTable dt = new DataTable())
+                    {
+                        // SQL query with proper WHERE and ORDER BY placement
+                        string searchData = @"
+                SELECT 
+                    transac_id, borrowerID, bookTitle, bookISBN, 
+                    bookGenre, borrowDate, returnDue, Status
+                FROM tbl_booktransac 
+                WHERE (bookISBN LIKE @SearchQuery 
+                    OR bookTitle LIKE @SearchQuery 
+                    OR borrowerID LIKE @SearchQuery
+                    OR bookGenre LIKE @SearchQuery
+                    OR Status LIKE @SearchQuery)
+                ORDER BY borrowDate DESC;"; // Order by borrow date for recent entries
+
+                        // Create the command and add parameters
+                        using (MySqlCommand cmd = new MySqlCommand(searchData, conn))
+                        {
+                            string searchQuery = "%" + searchBox.Text.Trim() + "%"; // Add wildcards for LIKE search
+                            cmd.Parameters.AddWithValue("@SearchQuery", searchQuery);
+
+                            // Execute the command and fill the DataTable
+                            using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                            {
+                                adapter.Fill(dt);
+                            }
+
+                            // Bind the DataTable to the DataGridView
+                            dataGridView1.DataSource = dt;
+                            dataGridView1.Refresh();
+
+                            // Ensure column headers are correctly set
+                            if (dataGridView1.Columns.Count > 0)
+                            {
+                                dataGridView1.Columns[0].HeaderText = "Transaction ID";
+                                dataGridView1.Columns[1].HeaderText = "School ID";
+                                dataGridView1.Columns[2].HeaderText = "Title";
+                                dataGridView1.Columns[3].HeaderText = "Book Number";
+                                dataGridView1.Columns[4].HeaderText = "Genre";
+                                dataGridView1.Columns[5].HeaderText = "Borrow Date";
+                                dataGridView1.Columns[6].HeaderText = "Return Due";
+                                dataGridView1.Columns[7].HeaderText = "Status";
+
+                                // Format date columns (if present)
+                                dataGridView1.Columns[5].DefaultCellStyle.Format = "yyyy-MM-dd";
+                                dataGridView1.Columns[6].DefaultCellStyle.Format = "yyyy-MM-dd";
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message + "\nStack Trace: " + ex.StackTrace, "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                // Ensure the connection is closed properly
+                if (conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
         }
 
 
 
-      
 
         private void refreshBtn_Click(object sender, EventArgs e)
         {
@@ -168,16 +224,38 @@ namespace Hontrack_library
 
         private void PdfBtn_Click(object sender, EventArgs e)
         {
-            string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "BorrowingHistory.pdf");
+            string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Hontrack-BookInventory.pdf");
 
             try
             {
-                // Fetch data from the database
-                var borrowingHistory = FetchBorrowingHistoryFromDatabase();
-                var borrowCountData = FetchBorrowCountFromDatabase();
+                // Get selected date range from DateTimePickers
+                DateTime startDate = startDatePicker.Value.Date;
+                DateTime endDate = endDatePicker.Value.Date;
+
+                if (startDate > endDate)
+                {
+                    MessageBox.Show("The start date cannot be later than the end date. Please select a valid date range.",
+                                    "Invalid Date Range",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    return; // Exit the method without proceeding further
+                }
+                // Fetch data from the database using the selected date range
+                var borrowingHistory = FetchBorrowingHistoryFromDatabase(startDate, endDate);
+                var borrowedBooks = FetchBorrowedBooksFromDatabase(startDate, endDate);
+                var returnedBooks = FetchReturnedBooksFromDatabase(startDate, endDate);
+                var borrowCountData = FetchBorrowCountFromDatabase(startDate, endDate);
+                var popularGenreData = FetchPopularGenresFromDatabase(startDate, endDate);
 
                 // Create the MigraDoc document
-                Document document = CreateDocument(borrowingHistory, borrowCountData);
+                Document document = CreateDocument(
+                    borrowingHistory,
+                    borrowedBooks,
+                    returnedBooks,
+                    borrowCountData,
+                    popularGenreData,
+                    startDate,
+                    endDate);
 
                 // Render the document into a PDF
                 PdfDocumentRenderer renderer = new PdfDocumentRenderer();
@@ -200,32 +278,38 @@ namespace Hontrack_library
         }
 
 
-        // Method to fetch borrowing history data from the database
-        private List<(string Borrower,string BookTitle ,string BookNum, string BorrowDate, string ReturnDate, string Status)> FetchBorrowingHistoryFromDatabase()
+        private List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> FetchBorrowingHistoryFromDatabase(DateTime startDate, DateTime endDate)
         {
-            var historyData = new List<(string Borrower, string BookTitle, string BookNum,string BorrowDate, string ReturnDate, string Status)>();
+            var historyData = new List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)>();
             try
             {
                 using (MySqlConnection conn = new MySqlConnection(connect))
                 {
                     conn.Open();
-                    string query = "SELECT borrowerName, borrowDate, returnDate, Status,bookISBN,bookTitle FROM tbl_booktransac"; // Adjust table and column names as necessary
-
+                    string query = @"
+            SELECT borrowerID, borrowDate, returnDate, Status, bookISBN, bookTitle 
+            FROM tbl_booktransac 
+            WHERE DATE(borrowDate) BETWEEN @StartDate AND @EndDate";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@StartDate", startDate.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@EndDate", endDate.ToString("yyyy-MM-dd"));
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
-                            string borrower = reader["borrowerName"].ToString();
-                            string bookNum =reader["bookISBN"].ToString();
-                            string bookTitle = reader["bookTitle"].ToString();
-                            string borrowDate = Convert.ToDateTime(reader["borrowDate"]).ToShortDateString();
-                            string returnDate = reader["returnDate"] != DBNull.Value
-                        ? Convert.ToDateTime(reader["returnDate"]).ToShortDateString()
-                        : "Not yet return"; // If null, set a default value
-                            string status =  reader["Status"].ToString();
-                            historyData.Add((borrower,bookTitle, bookNum,borrowDate,returnDate,status));
+                            while (reader.Read())
+                            {
+                                string borrower = reader["borrowerID"].ToString();
+                                string bookNum = reader["bookISBN"].ToString();
+                                string bookTitle = reader["bookTitle"].ToString();
+                                string borrowDate = Convert.ToDateTime(reader["borrowDate"]).ToShortDateString();
+                                string returnDate = reader["returnDate"] != DBNull.Value
+                                    ? Convert.ToDateTime(reader["returnDate"]).ToShortDateString()
+                                    : "Not yet returned";
+                                string status = reader["Status"].ToString();
+                                historyData.Add((borrower, bookTitle, bookNum, borrowDate, returnDate, status));
+                            }
                         }
                     }
                 }
@@ -240,27 +324,36 @@ namespace Hontrack_library
 
 
 
-        private List<(string BookTitle,string BookNum, int BorrowCount)> FetchBorrowCountFromDatabase()
+        private List<(string BookTitle, string BookNum, string BookGenre, int BorrowCount)> FetchBorrowCountFromDatabase(DateTime startDate, DateTime endDate)
         {
-            var borrowCountData = new List<(string BookTitle, string BookNum, int BorrowCount)>();
-
+            var borrowCountData = new List<(string BookTitle, string BookNum, string BookGenre, int BorrowCount)>();
             try
             {
                 using (MySqlConnection conn = new MySqlConnection(connect))
                 {
                     conn.Open();
-
-                    string query = " SELECT bookTitle, COUNT(*) AS count,bookISBN FROM tbl_booktransac  WHERE deleteDate IS NULL  GROUP BY bookTitle DESC";
+                    string query = @"
+            SELECT bookTitle, COUNT(*) AS borrowCount, bookISBN, bookGenre 
+            FROM tbl_booktransac 
+            WHERE DATE(borrowDate) BETWEEN @StartDate AND @EndDate
+            GROUP BY bookTitle, bookISBN
+            ORDER BY borrowCount DESC";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@StartDate", startDate.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@EndDate", endDate.ToString("yyyy-MM-dd"));
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
-                            string bookTitle = reader["bookTitle"].ToString();
-                            string bookNum = reader["bookISBN"].ToString();
-                            int borrowCount = Convert.ToInt32(reader["count"]);
-                            borrowCountData.Add((bookTitle,bookNum, borrowCount));
+                            while (reader.Read())
+                            {
+                                string bookTitle = reader["bookTitle"].ToString();
+                                string bookNum = reader["bookISBN"].ToString();
+                                string bookGenre = reader["bookGenre"].ToString();
+                                int borrowCount = Convert.ToInt32(reader["borrowCount"]);
+                                borrowCountData.Add((bookTitle, bookNum, bookGenre, borrowCount));
+                            }
                         }
                     }
                 }
@@ -269,26 +362,176 @@ namespace Hontrack_library
             {
                 MessageBox.Show($"Error fetching borrow count data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
             return borrowCountData;
         }
 
 
+
+
+        private List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> FetchBorrowedBooksFromDatabase(DateTime startDate, DateTime endDate)
+        {
+            var borrowedData = new List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)>();
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connect))
+                {
+                    conn.Open();
+                    string query = "SELECT borrowerID, borrowDate, returnDate, Status, bookISBN, bookTitle " +
+                                   "FROM tbl_booktransac WHERE Status = 'Borrowed' AND  DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; // Filter by selected date
+
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@StartDate", startDate.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@EndDate", endDate.ToString("yyyy-MM-dd"));
+
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string borrower = reader["borrowerID"].ToString();
+                                string bookNum = reader["bookISBN"].ToString();
+                                string bookTitle = reader["bookTitle"].ToString();
+                                string borrowDate = Convert.ToDateTime(reader["borrowDate"]).ToShortDateString();
+                                string returnDate = reader["returnDate"] != DBNull.Value
+                                    ? Convert.ToDateTime(reader["returnDate"]).ToShortDateString()
+                                    : "Not yet return";
+                                string status = reader["Status"].ToString();
+                                borrowedData.Add((borrower, bookTitle, bookNum, borrowDate, returnDate, status));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error fetching borrowed data from database: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            return borrowedData;
+        }
+
+
+        private List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> FetchReturnedBooksFromDatabase(DateTime startDate, DateTime endDate)
+        {
+            var returnedData = new List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)>();
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connect))
+                {
+                    conn.Open();
+                    string query = "SELECT borrowerID, borrowDate, returnDate, Status, bookISBN, bookTitle " +
+                                   "FROM tbl_booktransac WHERE Status = 'Returned' AND DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; // Filter by selected date
+
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@StartDate", startDate.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@EndDate", endDate.ToString("yyyy-MM-dd"));
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string borrower = reader["borrowerID"].ToString();
+                                string bookNum = reader["bookISBN"].ToString();
+                                string bookTitle = reader["bookTitle"].ToString();
+                                string borrowDate = Convert.ToDateTime(reader["borrowDate"]).ToShortDateString();
+                                string returnDate = Convert.ToDateTime(reader["returnDate"]).ToShortDateString();
+                                string status = reader["Status"].ToString();
+                                returnedData.Add((borrower, bookTitle, bookNum, borrowDate, returnDate, status));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error fetching returned data from database: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            return returnedData;
+        }
+
+
+
+        private List<(string Genre, int BorrowCount)> FetchPopularGenresFromDatabase(DateTime startDate, DateTime endDate)
+        {
+            var genreData = new List<(string Genre, int BorrowCount)>();
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connect))
+                {
+                    conn.Open();
+                    string query = @"
+                SELECT bookGenre, COUNT(*) AS borrowCount 
+                FROM tbl_booktransac 
+                WHERE DATE(borrowDate) BETWEEN @StartDate AND @EndDate
+                GROUP BY bookGenre 
+                ORDER BY borrowCount DESC";  // Filter by selected date
+
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@StartDate", startDate.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@EndDate", endDate.ToString("yyyy-MM-dd"));
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string genre = reader["bookGenre"].ToString();
+                                int borrowCount = Convert.ToInt32(reader["borrowCount"]);
+                                genreData.Add((genre, borrowCount));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error fetching genre data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            return genreData;
+        }
+
+
+
         // Create MigraDoc document from the fetched data
         private Document CreateDocument(
-      List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> historyData,
-      List<(string BookTitle, string BookNum, int BorrowCount)> borrowCountData)
+         List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> historyData,
+         List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> borrowedBooks,
+         List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> returnedBooks,
+         List<(string BookTitle, string BookNum, string bookGenre, int BorrowCount)> borrowCountData,
+         List<(string Genre, int BorrowCount)> genreData,
+         DateTime startDate,
+         DateTime endDate) // Pass startDate and endDate
         {
             Document document = new Document();
-
-            // Set default font for the document
             Style style = document.Styles["Normal"];
             style.Font.Name = "Arial";
             style.Font.Size = 11;
-
             Section section = document.AddSection();
 
-            // Company Title
+            // Add header with date range
+            AddHeader(section, startDate, endDate);
+
+            // Create Borrowing History Table
+            AddTableToSection(section, historyData, "Borrowing History");
+
+            // Create Borrowed Books Table
+            AddTableToSection(section, borrowedBooks, "Borrowed Books");
+
+            // Create Returned Books Table
+            AddTableToSection(section, returnedBooks, "Returned Books");
+
+            // Create Borrow Count Table
+            AddBorrowCountTable(section, borrowCountData);
+
+            // Create Popular Genres Table
+            AddPopularGenresTable(section, genreData);
+
+            return document;
+        }
+
+        private void AddHeader(Section section, DateTime startDate, DateTime endDate)
+        {
             // Company Title
             Paragraph companyTitle = section.AddParagraph();
             companyTitle.AddFormattedText("Hontrack", TextFormat.Bold).Font.Color = Colors.Green;
@@ -298,24 +541,34 @@ namespace Hontrack_library
             companyTitle.Format.Alignment = ParagraphAlignment.Left;
             section.AddParagraph("\n");
 
-
-            // Date
-            Paragraph dateParagraph = section.AddParagraph($"PDF Generated on: {DateTime.Now:MMMM dd, yyyy HH:mm}");
+            // PDF Generation Date
+            // PDF Generated Date
+            Paragraph dateParagraph = section.AddParagraph($"PDF Generated on: {DateTime.Now:MMMM dd, yyyy}");
             dateParagraph.Format.Font.Name = "Calibri";
             dateParagraph.Format.Font.Size = 10;
-            dateParagraph.Format.Font.Italic = true;
+            dateParagraph.Format.Font.Italic = true; // Enable italics here
             dateParagraph.Format.Alignment = ParagraphAlignment.Right;
             section.AddParagraph("\n");
 
-            // Report Title
-            Paragraph reportTitle = section.AddParagraph("Borrowing History");
+            // Date Range
+            Paragraph dateRangeParagraph = section.AddParagraph($"Data Recorded from: {startDate:MMMM dd, yyyy} to {endDate:MMMM dd, yyyy}");
+            dateRangeParagraph.Format.Font.Name = "Calibri";
+            dateRangeParagraph.Format.Font.Size = 10;
+            dateRangeParagraph.Format.Font.Italic = true; // Enable italics here as well
+            dateRangeParagraph.Format.Alignment = ParagraphAlignment.Right;
+            section.AddParagraph("\n");
+
+        }
+
+        private void AddTableToSection(Section section, List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> data, string title)
+        {
+            Paragraph reportTitle = section.AddParagraph(title);
             reportTitle.Format.Font.Name = "Arial";
             reportTitle.Format.Font.Size = 16;
             reportTitle.Format.Font.Bold = true;
             reportTitle.Format.Alignment = ParagraphAlignment.Left;
             section.AddParagraph("\n");
 
-            // Table
             Table table = section.AddTable();
             table.Borders.Width = 0.75;
 
@@ -343,33 +596,48 @@ namespace Hontrack_library
             headerRow.Cells[4].AddParagraph("Return Date");
             headerRow.Cells[5].AddParagraph("Status");
 
-            // Table Content with Alternating Row Colors
-            bool isAlternate = false;
-            foreach (var entry in historyData)
+            // If data is empty, add a single row with "No data available"
+            if (data.Count == 0)
             {
-                Row row = table.AddRow();
-                row.Format.Font.Name = "Arial";
-                row.Format.Font.Size = 11;
-                row.TopPadding = 7;
-                row.BottomPadding = 7;
+                Row noDataRow = table.AddRow();
+                noDataRow.Cells[0].AddParagraph("No data available");
+                
 
-                // Apply alternating row color
-                if (isAlternate)
-                    row.Shading.Color = Colors.WhiteSmoke;
-
-                isAlternate = !isAlternate;
-
-                row.Cells[0].AddParagraph(entry.Borrower);
-                row.Cells[1].AddParagraph(entry.BookTitle);
-                row.Cells[2].AddParagraph(entry.BookNum);
-                row.Cells[3].AddParagraph(entry.BorrowDate);
-                row.Cells[4].AddParagraph(entry.ReturnDate);
-                row.Cells[5].AddParagraph(entry.Status);
             }
+            else 
+            {
 
-            section.AddParagraph("\n\n"); // Add spacing for the next section
+                bool isAlternate = false;
+                foreach (var entry in data)
+                {
+                    Row row = table.AddRow();
+                    row.Format.Font.Name = "Arial";
+                    row.Format.Font.Size = 11;
+                    row.TopPadding = 7;
+                    row.BottomPadding = 7;
 
-            // Add Borrow Count Section
+                    // Apply alternating row color
+                    if (isAlternate)
+                        row.Shading.Color = Colors.WhiteSmoke;
+
+                    isAlternate = !isAlternate;
+
+                    row.Cells[0].AddParagraph(entry.Borrower);
+                    row.Cells[1].AddParagraph(entry.BookTitle);
+                    row.Cells[2].AddParagraph(entry.BookNum);
+                    row.Cells[3].AddParagraph(entry.BorrowDate);
+                    row.Cells[4].AddParagraph(entry.ReturnDate);
+                    row.Cells[5].AddParagraph(entry.Status);
+                }
+
+            }
+            // Table Content with Alternating Row Colors
+           
+            section.AddParagraph("\n\n");
+        }
+
+        private void AddBorrowCountTable(Section section, List<(string BookTitle, string BookNum, string bookGenre, int BorrowCount)> borrowCountData)
+        {
             Paragraph countTitle = section.AddParagraph("Books Borrowed Count (Most to Least)");
             countTitle.Format.Font.Name = "Arial";
             countTitle.Format.Font.Size = 14;
@@ -380,8 +648,9 @@ namespace Hontrack_library
             Table countTable = section.AddTable();
             countTable.Borders.Width = 0.75;
 
-            countTable.AddColumn("6cm").Format.Alignment = ParagraphAlignment.Center; // Book Title
-            countTable.AddColumn("6cm").Format.Alignment = ParagraphAlignment.Center; // Book Number
+            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center; // Book Title
+            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center; // Book Number
+            countTable.AddColumn("4cm").Format.Alignment= ParagraphAlignment.Center;
             countTable.AddColumn("5cm").Format.Alignment = ParagraphAlignment.Center; // Borrow Count
 
             Row countHeader = countTable.AddRow();
@@ -393,29 +662,96 @@ namespace Hontrack_library
             countHeader.BottomPadding = 4;
             countHeader.Cells[0].AddParagraph("Book Title");
             countHeader.Cells[1].AddParagraph("Book Number");
-            countHeader.Cells[2].AddParagraph("Borrow Count");
+            countHeader.Cells[2].AddParagraph("Book Genre");
+            countHeader.Cells[3].AddParagraph("Borrow Count");
 
-            isAlternate = false;
-            foreach (var count in borrowCountData)
+            if (borrowCountData.Count == 0)
             {
-                Row countRow = countTable.AddRow();
-                countRow.Format.Font.Name = "Arial";
-                countRow.Format.Font.Size = 11;
-                countRow.TopPadding = 5;
-                countRow.BottomPadding = 5;
-
-                // Apply alternating row color
-                if (isAlternate)
-                    countRow.Shading.Color = Colors.WhiteSmoke;
-
-                isAlternate = !isAlternate;
-
-                countRow.Cells[0].AddParagraph(count.BookTitle);
-                countRow.Cells[1].AddParagraph(count.BookNum);
-                countRow.Cells[2].AddParagraph(count.BorrowCount.ToString());
+                Row noDataRow = countTable.AddRow();
+                noDataRow.Cells[0].AddParagraph("No data available");
             }
+            else
+            {
+                bool isAlternate = false;
+                foreach (var count in borrowCountData)
+                {
+                    Row countRow = countTable.AddRow();
+                    countRow.Format.Font.Name = "Arial";
+                    countRow.Format.Font.Size = 11;
+                    countRow.TopPadding = 5;
+                    countRow.BottomPadding = 5;
 
-            return document;
+                    // Apply alternating row color
+                    if (isAlternate)
+                        countRow.Shading.Color = Colors.WhiteSmoke;
+
+                    isAlternate = !isAlternate;
+
+                    countRow.Cells[0].AddParagraph(count.BookTitle);
+                    countRow.Cells[1].AddParagraph(count.BookNum);
+                    countRow.Cells[2].AddParagraph(count.bookGenre);
+                    countRow.Cells[3].AddParagraph(count.BorrowCount.ToString());
+                }
+            }
+            section.AddParagraph("\n\n");
+        }
+
+
+        private void AddPopularGenresTable(Section section, List<(string Genre, int BorrowCount)> genreData)
+        {
+            Paragraph genreTitle = section.AddParagraph("Most Popular Genres (Most to Least)");
+            genreTitle.Format.Font.Name = "Arial";
+            genreTitle.Format.Font.Size = 14;
+            genreTitle.Format.Font.Bold = true;
+            genreTitle.Format.Alignment = ParagraphAlignment.Left;
+            section.AddParagraph("\n");
+
+            Table genreTable = section.AddTable();
+            genreTable.Borders.Width = 0.75;
+
+            // Add Columns
+            genreTable.AddColumn("9cm").Format.Alignment = ParagraphAlignment.Center; // Genre
+            genreTable.AddColumn("8cm").Format.Alignment = ParagraphAlignment.Center; // Borrow Count
+
+            // Add Header
+            Row headerRow = genreTable.AddRow();
+            headerRow.Shading.Color = Colors.LightGray;
+            headerRow.Format.Font.Name = "Verdana";
+            headerRow.Format.Font.Size = 12;
+            headerRow.Format.Font.Bold = true;
+            headerRow.TopPadding = 4;
+            headerRow.BottomPadding = 4;
+            headerRow.Cells[0].AddParagraph("Genre");
+            headerRow.Cells[1].AddParagraph("Borrow Count");
+
+            // Add Rows
+            if (genreData.Count == 0)
+            {
+                Row noDataRow = genreTable.AddRow();
+                noDataRow.Cells[0].AddParagraph("No data available");
+            }
+            else
+            {
+                bool isAlternate = false;
+                foreach (var genre in genreData)
+                {
+                    Row row = genreTable.AddRow();
+                    row.Format.Font.Name = "Arial";
+                    row.Format.Font.Size = 11;
+                    row.TopPadding = 5;
+                    row.BottomPadding = 5;
+
+                    // Apply alternating row color
+                    if (isAlternate)
+                        row.Shading.Color = Colors.WhiteSmoke;
+
+                    isAlternate = !isAlternate;
+
+                    row.Cells[0].AddParagraph(genre.Genre);
+                    row.Cells[1].AddParagraph(genre.BorrowCount.ToString());
+                }
+            }
+            section.AddParagraph("\n\n");
         }
 
 

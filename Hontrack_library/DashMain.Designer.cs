@@ -35,6 +35,7 @@ namespace Hontrack_library
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.label6 = new System.Windows.Forms.Label();
             this.BookQuantity = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -52,13 +53,14 @@ namespace Hontrack_library
             this.label1 = new System.Windows.Forms.Label();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.applyFilterButton = new System.Windows.Forms.Button();
             this.filterDatePicker = new System.Windows.Forms.DateTimePicker();
+            this.genreComboBox = new System.Windows.Forms.ComboBox();
+            this.applyFilterButton = new System.Windows.Forms.Button();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.panel3.SuspendLayout();
@@ -66,7 +68,6 @@ namespace Hontrack_library
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -90,13 +91,23 @@ namespace Hontrack_library
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.BookQuantity);
             this.panel2.Controls.Add(this.label4);
-            this.panel2.Font = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.panel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panel2.Location = new System.Drawing.Point(60, 16);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(198, 122);
             this.panel2.TabIndex = 4;
-            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Image = global::Hontrack_library.Properties.Resources.book_inventory_btn;
+            this.pictureBox4.Location = new System.Drawing.Point(64, 11);
+            this.pictureBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(60, 61);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox4.TabIndex = 7;
+            this.pictureBox4.TabStop = false;
             // 
             // label6
             // 
@@ -117,7 +128,6 @@ namespace Hontrack_library
             this.BookQuantity.Size = new System.Drawing.Size(18, 19);
             this.BookQuantity.TabIndex = 2;
             this.BookQuantity.Text = "0";
-            this.BookQuantity.Click += new System.EventHandler(this.BookQuantity_Click);
             // 
             // label4
             // 
@@ -149,7 +159,6 @@ namespace Hontrack_library
             this.label8.Size = new System.Drawing.Size(117, 19);
             this.label8.TabIndex = 7;
             this.label8.Text = "Return Book:";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // pictureBox3
             // 
@@ -171,7 +180,6 @@ namespace Hontrack_library
             this.returnQuantity.Size = new System.Drawing.Size(18, 19);
             this.returnQuantity.TabIndex = 2;
             this.returnQuantity.Text = "0";
-            this.returnQuantity.Click += new System.EventHandler(this.returnQuantity_Click);
             // 
             // label5
             // 
@@ -203,7 +211,6 @@ namespace Hontrack_library
             this.label7.Size = new System.Drawing.Size(117, 19);
             this.label7.TabIndex = 6;
             this.label7.Text = "Borrow Book:";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // borrowQuantity
             // 
@@ -256,8 +263,9 @@ namespace Hontrack_library
             // panel5
             // 
             this.panel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
-            this.panel5.Controls.Add(this.applyFilterButton);
             this.panel5.Controls.Add(this.filterDatePicker);
+            this.panel5.Controls.Add(this.genreComboBox);
+            this.panel5.Controls.Add(this.applyFilterButton);
             this.panel5.Controls.Add(this.chart1);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel5.Location = new System.Drawing.Point(0, 173);
@@ -266,10 +274,33 @@ namespace Hontrack_library
             this.panel5.Size = new System.Drawing.Size(821, 358);
             this.panel5.TabIndex = 2;
             // 
+            // filterDatePicker
+            // 
+            this.filterDatePicker.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.filterDatePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.filterDatePicker.Location = new System.Drawing.Point(13, 6);
+            this.filterDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.filterDatePicker.Name = "filterDatePicker";
+            this.filterDatePicker.Size = new System.Drawing.Size(126, 22);
+            this.filterDatePicker.TabIndex = 1;
+            // 
+            // genreComboBox
+            // 
+            this.genreComboBox.FormattingEnabled = true;
+            this.genreComboBox.Items.AddRange(new object[] {
+            "All Genres",
+            "Fiction",
+            "Sci-Fi"});
+            this.genreComboBox.Location = new System.Drawing.Point(144, 6);
+            this.genreComboBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.genreComboBox.Name = "genreComboBox";
+            this.genreComboBox.Size = new System.Drawing.Size(126, 24);
+            this.genreComboBox.TabIndex = 3;
+            // 
             // applyFilterButton
             // 
             this.applyFilterButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.applyFilterButton.Location = new System.Drawing.Point(267, 5);
+            this.applyFilterButton.Location = new System.Drawing.Point(275, 6);
             this.applyFilterButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.applyFilterButton.Name = "applyFilterButton";
             this.applyFilterButton.Size = new System.Drawing.Size(83, 23);
@@ -277,16 +308,6 @@ namespace Hontrack_library
             this.applyFilterButton.Text = "Filter";
             this.applyFilterButton.UseVisualStyleBackColor = true;
             this.applyFilterButton.Click += new System.EventHandler(this.applyFilterButton_Click);
-            // 
-            // filterDatePicker
-            // 
-            this.filterDatePicker.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.filterDatePicker.Font = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.filterDatePicker.Location = new System.Drawing.Point(5, 5);
-            this.filterDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.filterDatePicker.Name = "filterDatePicker";
-            this.filterDatePicker.Size = new System.Drawing.Size(256, 25);
-            this.filterDatePicker.TabIndex = 1;
             // 
             // chart1
             // 
@@ -317,17 +338,6 @@ namespace Hontrack_library
             this.pictureBox1.TabIndex = 2;
             this.pictureBox1.TabStop = false;
             // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = global::Hontrack_library.Properties.Resources.book_inventory_btn;
-            this.pictureBox4.Location = new System.Drawing.Point(64, 11);
-            this.pictureBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(60, 61);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox4.TabIndex = 7;
-            this.pictureBox4.TabStop = false;
-            // 
             // DashMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -342,6 +352,7 @@ namespace Hontrack_library
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
@@ -351,7 +362,6 @@ namespace Hontrack_library
             this.panel5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -385,5 +395,6 @@ namespace Hontrack_library
         private System.Windows.Forms.Button applyFilterButton;
         private System.Windows.Forms.DateTimePicker filterDatePicker;
         private System.Windows.Forms.PictureBox pictureBox4;
+        private System.Windows.Forms.ComboBox genreComboBox;
     }
 }

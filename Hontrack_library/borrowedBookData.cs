@@ -17,6 +17,7 @@ namespace Hontrack_library
         public string User_name { get; set; }
         public string BookTitle { get; set; }
         public long BookNumber { get; set; }
+        public string bookGenre {  get; set; }
        
         public string Borrow { get; set; }
         public string Return_due { get; set; }
@@ -29,11 +30,7 @@ namespace Hontrack_library
             List<borrowedBookData> bookTransactions = new List<borrowedBookData>();
             string query = "SELECT * FROM tbl_booktransac WHERE Status = 'Borrowed'";
 
-            if (!string.IsNullOrEmpty(userNameFilter))
-            {
-                query += " AND borrowerName LIKE @userNameFilter";
-
-            }
+          
 
 
             using (MySqlConnection conn = new MySqlConnection(connectionString))
@@ -43,21 +40,19 @@ namespace Hontrack_library
                 conn.Open();
                 using (MySqlCommand cmd = new MySqlCommand(query, conn))
                 {
-                    if (!string.IsNullOrEmpty(userNameFilter))
-                    {
-                        cmd.Parameters.AddWithValue("@userNameFilter", "%" + userNameFilter + "%");
-                    }
+                 
                     using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             borrowedBookData transaction = new borrowedBookData
                             {
-                                ID = reader.GetInt32("transac_id"),
+                             ID = reader.GetInt32("transac_id"),
                                 BookTitle = reader.IsDBNull(reader.GetOrdinal("bookTitle")) ? "Unknown Title" : reader.GetString("bookTitle"), // Handle nulls
                                 BookNumber = reader.GetInt64("bookISBN"),
-                                User_name = reader.GetString("borrowerName"),
+                                User_name = reader.GetString("borrowerID"),
                                 Status = reader.GetString("Status"),
+                                bookGenre = reader.GetString("bookGenre"),
                                 Borrow = reader.GetDateTime("borrowDate").ToString("yyyy-MM-dd"),
                                 // Check if the return_due date is overdue
                                 Return_due = reader.IsDBNull(reader.GetOrdinal("returnDue"))
@@ -77,7 +72,7 @@ namespace Hontrack_library
         {
             if (returnDueDate < DateTime.Now)
             {
-                return $"{returnDueDate.ToString("yyyy-MM-dd")} - Overdue";
+                return $"{returnDueDate.ToString("yy-MM-dd")} - Overdue";
             }
             return returnDueDate.ToString("yyyy-MM-dd");
         }

@@ -35,6 +35,9 @@
             this.label1 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.endDatePicker = new System.Windows.Forms.DateTimePicker();
+            this.label7 = new System.Windows.Forms.Label();
+            this.startDatePicker = new System.Windows.Forms.DateTimePicker();
             this.bookTitle = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.PdfBtn = new System.Windows.Forms.Button();
@@ -73,19 +76,21 @@
             // 
             // UserNametxt
             // 
-            this.UserNametxt.Location = new System.Drawing.Point(113, 215);
+            this.UserNametxt.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.UserNametxt.Location = new System.Drawing.Point(113, 138);
             this.UserNametxt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.UserNametxt.Name = "UserNametxt";
-            this.UserNametxt.Size = new System.Drawing.Size(174, 22);
+            this.UserNametxt.Size = new System.Drawing.Size(174, 23);
             this.UserNametxt.TabIndex = 3;
             this.UserNametxt.TextChanged += new System.EventHandler(this.UserNametxt_TextChanged);
             // 
             // IDtxt
             // 
-            this.IDtxt.Location = new System.Drawing.Point(113, 179);
+            this.IDtxt.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.IDtxt.Location = new System.Drawing.Point(113, 209);
             this.IDtxt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.IDtxt.Name = "IDtxt";
-            this.IDtxt.Size = new System.Drawing.Size(174, 22);
+            this.IDtxt.Size = new System.Drawing.Size(174, 23);
             this.IDtxt.TabIndex = 1;
             this.IDtxt.TextChanged += new System.EventHandler(this.IDtxt_TextChanged);
             // 
@@ -94,7 +99,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(36, 183);
+            this.label2.Location = new System.Drawing.Point(36, 213);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(63, 16);
             this.label2.TabIndex = 0;
@@ -103,7 +108,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("JetBrains Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(3, 20);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(216, 26);
@@ -128,6 +133,9 @@
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel2.Controls.Add(this.endDatePicker);
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Controls.Add(this.startDatePicker);
             this.panel2.Controls.Add(this.bookTitle);
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.PdfBtn);
@@ -151,12 +159,42 @@
             this.panel2.Size = new System.Drawing.Size(343, 531);
             this.panel2.TabIndex = 3;
             // 
+            // endDatePicker
+            // 
+            this.endDatePicker.CalendarFont = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.endDatePicker.Location = new System.Drawing.Point(182, 394);
+            this.endDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.endDatePicker.Name = "endDatePicker";
+            this.endDatePicker.Size = new System.Drawing.Size(129, 22);
+            this.endDatePicker.TabIndex = 33;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.White;
+            this.label7.Location = new System.Drawing.Point(158, 395);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(15, 20);
+            this.label7.TabIndex = 29;
+            this.label7.Text = "-";
+            // 
+            // startDatePicker
+            // 
+            this.startDatePicker.CalendarFont = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.startDatePicker.Location = new System.Drawing.Point(18, 395);
+            this.startDatePicker.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.startDatePicker.Name = "startDatePicker";
+            this.startDatePicker.Size = new System.Drawing.Size(129, 22);
+            this.startDatePicker.TabIndex = 32;
+            // 
             // bookTitle
             // 
-            this.bookTitle.Location = new System.Drawing.Point(113, 143);
+            this.bookTitle.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bookTitle.Location = new System.Drawing.Point(113, 173);
             this.bookTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.bookTitle.Name = "bookTitle";
-            this.bookTitle.Size = new System.Drawing.Size(174, 22);
+            this.bookTitle.Size = new System.Drawing.Size(174, 23);
             this.bookTitle.TabIndex = 31;
             // 
             // label6
@@ -164,7 +202,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(15, 147);
+            this.label6.Location = new System.Drawing.Point(15, 177);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(84, 16);
             this.label6.TabIndex = 30;
@@ -177,7 +215,7 @@
             this.PdfBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
             this.PdfBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(173)))), ((int)(((byte)(61)))));
             this.PdfBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.PdfBtn.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PdfBtn.Font = new System.Drawing.Font("JetBrains Mono", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PdfBtn.ForeColor = System.Drawing.Color.White;
             this.PdfBtn.Location = new System.Drawing.Point(20, 434);
             this.PdfBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -190,27 +228,29 @@
             // 
             // searchBox
             // 
-            this.searchBox.Font = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.searchBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.searchBox.Location = new System.Drawing.Point(20, 24);
             this.searchBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(190, 25);
+            this.searchBox.Size = new System.Drawing.Size(190, 22);
             this.searchBox.TabIndex = 30;
             // 
             // status
             // 
+            this.status.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.status.Location = new System.Drawing.Point(113, 323);
             this.status.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.status.Name = "status";
-            this.status.Size = new System.Drawing.Size(174, 22);
+            this.status.Size = new System.Drawing.Size(174, 23);
             this.status.TabIndex = 25;
             // 
             // returndate
             // 
+            this.returndate.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.returndate.Location = new System.Drawing.Point(113, 280);
             this.returndate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.returndate.Name = "returndate";
-            this.returndate.Size = new System.Drawing.Size(174, 22);
+            this.returndate.Size = new System.Drawing.Size(174, 23);
             this.returndate.TabIndex = 24;
             // 
             // label5
@@ -218,7 +258,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(8, 284);
+            this.label5.Location = new System.Drawing.Point(8, 283);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(91, 16);
             this.label5.TabIndex = 23;
@@ -226,10 +266,11 @@
             // 
             // borrowdate
             // 
+            this.borrowdate.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.borrowdate.Location = new System.Drawing.Point(113, 246);
             this.borrowdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.borrowdate.Name = "borrowdate";
-            this.borrowdate.Size = new System.Drawing.Size(174, 22);
+            this.borrowdate.Size = new System.Drawing.Size(174, 23);
             this.borrowdate.TabIndex = 22;
             // 
             // label4
@@ -261,11 +302,11 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("JetBrains Mono", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(22, 219);
+            this.label3.Location = new System.Drawing.Point(22, 142);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(77, 16);
             this.label3.TabIndex = 2;
-            this.label3.Text = "User name:";
+            this.label3.Text = "School ID:";
             // 
             // refreshBtn
             // 
@@ -276,10 +317,10 @@
             this.refreshBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.refreshBtn.Font = new System.Drawing.Font("JetBrains Mono", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.refreshBtn.ForeColor = System.Drawing.Color.White;
-            this.refreshBtn.Location = new System.Drawing.Point(388, 18);
+            this.refreshBtn.Location = new System.Drawing.Point(367, 18);
             this.refreshBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.refreshBtn.Name = "refreshBtn";
-            this.refreshBtn.Size = new System.Drawing.Size(78, 30);
+            this.refreshBtn.Size = new System.Drawing.Size(99, 30);
             this.refreshBtn.TabIndex = 28;
             this.refreshBtn.Text = "Refresh";
             this.refreshBtn.UseVisualStyleBackColor = false;
@@ -339,5 +380,8 @@
         private System.Windows.Forms.Button PdfBtn;
         private System.Windows.Forms.TextBox bookTitle;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.DateTimePicker startDatePicker;
+        private System.Windows.Forms.DateTimePicker endDatePicker;
+        private System.Windows.Forms.Label label7;
     }
 }
