@@ -411,6 +411,5 @@ namespace Hontrack_library
 
             return rotatedImage;
         }
-
     }
 }

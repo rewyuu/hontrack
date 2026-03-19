@@ -17,21 +17,21 @@ namespace Hontrack_library
         public AdminPasswordPrompt()
         {
             InitializeComponent();
-            passwordTextBox.PasswordChar = '*'; // Mask password
+            passwordTextBox.PasswordChar = '*';
 
         }
 
         private void ok_Click(object sender, EventArgs e)
         {
             AdminPassword = passwordTextBox.Text.Trim();
-            DialogResult = DialogResult.OK; // Set the DialogResult
-            this.Close(); // Close the form
+            DialogResult = DialogResult.OK;
+            this.Close();
 
         }
 
         private void cancel_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.Cancel; // Handle cancel
+            DialogResult = DialogResult.Cancel;
             this.Close();
         }
     }

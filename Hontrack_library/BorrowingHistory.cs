@@ -26,7 +26,7 @@ namespace Hontrack_library
     {
         string connect = "server=127.0.0.1; user=root; database=hontrack; password=";
 
-        private Timer refreshTimer; // Declare Timer here
+        private Timer refreshTimer;
         public BorrowingHistory()
         {
             InitializeComponent();
@@ -46,13 +46,13 @@ namespace Hontrack_library
             dataGridView1.AutoGenerateColumns = true;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
 
-            // Header styling
+           
             dataGridView1.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Arial", 11, FontStyle.Bold);
             dataGridView1.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridView1.ColumnHeadersDefaultCellStyle.Padding = new Padding(5);
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 
-            // Row styling
+           
             dataGridView1.DefaultCellStyle.Font = new System.Drawing.Font("Arial", 9);
             dataGridView1.DefaultCellStyle.BackColor = System.Drawing.Color.WhiteSmoke;
             dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.LightGray;
@@ -61,11 +61,11 @@ namespace Hontrack_library
             dataGridView1.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridView1.DefaultCellStyle.Padding = new Padding(5);
 
-            // Borders and grid lines
+           
             dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.Single;
             dataGridView1.GridColor = Color.Gray;
 
-            // Disable extra rows
+          
             dataGridView1.AllowUserToAddRows = false;
 
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -87,7 +87,7 @@ namespace Hontrack_library
 
             
 
-            // Ensure correct column headers
+        
            // dataGridView1.Columns[0].HeaderText = "ID";
             dataGridView1.Columns[0].HeaderText = "School ID";
             dataGridView1.Columns[1].HeaderText = "Title";
@@ -133,15 +133,15 @@ namespace Hontrack_library
 
             try
             {
-                // Open the connection if it's closed
+              
                 if (conn.State == ConnectionState.Closed)
                 {
                     conn.Open();
 
-                    // Create a DataTable to hold the search results
+             
                     using (DataTable dt = new DataTable())
                     {
-                        // SQL query with proper WHERE and ORDER BY placement
+                     
                         string searchData = @"
                 SELECT 
                     transac_id, borrowerID, bookTitle, bookISBN, 
@@ -152,25 +152,25 @@ namespace Hontrack_library
                     OR borrowerID LIKE @SearchQuery
                     OR bookGenre LIKE @SearchQuery
                     OR Status LIKE @SearchQuery)
-                ORDER BY borrowDate DESC;"; // Order by borrow date for recent entries
+                ORDER BY borrowDate DESC;"; 
 
-                        // Create the command and add parameters
+                       
                         using (MySqlCommand cmd = new MySqlCommand(searchData, conn))
                         {
-                            string searchQuery = "%" + searchBox.Text.Trim() + "%"; // Add wildcards for LIKE search
+                            string searchQuery = "%" + searchBox.Text.Trim() + "%";
                             cmd.Parameters.AddWithValue("@SearchQuery", searchQuery);
 
-                            // Execute the command and fill the DataTable
+                        
                             using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
                             {
                                 adapter.Fill(dt);
                             }
 
-                            // Bind the DataTable to the DataGridView
+                         
                             dataGridView1.DataSource = dt;
                             dataGridView1.Refresh();
 
-                            // Ensure column headers are correctly set
+                          
                             if (dataGridView1.Columns.Count > 0)
                             {
                                 dataGridView1.Columns[0].HeaderText = "Transaction ID";
@@ -182,7 +182,7 @@ namespace Hontrack_library
                                 dataGridView1.Columns[6].HeaderText = "Return Due";
                                 dataGridView1.Columns[7].HeaderText = "Status";
 
-                                // Format date columns (if present)
+                             
                                 dataGridView1.Columns[5].DefaultCellStyle.Format = "yyyy-MM-dd";
                                 dataGridView1.Columns[6].DefaultCellStyle.Format = "yyyy-MM-dd";
                             }
@@ -196,7 +196,7 @@ namespace Hontrack_library
             }
             finally
             {
-                // Ensure the connection is closed properly
+             
                 if (conn.State == ConnectionState.Open)
                 {
                     conn.Close();
@@ -211,7 +211,6 @@ namespace Hontrack_library
         {
             try
             {
-                // Refresh data instantly
                 displayBookData();
                 clearField();
                 MessageBox.Show("Data refreshed successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -228,7 +227,7 @@ namespace Hontrack_library
 
             try
             {
-                // Get selected date range from DateTimePickers
+                
                 DateTime startDate = startDatePicker.Value.Date;
                 DateTime endDate = endDatePicker.Value.Date;
 
@@ -238,16 +237,16 @@ namespace Hontrack_library
                                     "Invalid Date Range",
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
-                    return; // Exit the method without proceeding further
+                    return;
                 }
-                // Fetch data from the database using the selected date range
+            
                 var borrowingHistory = FetchBorrowingHistoryFromDatabase(startDate, endDate);
                 var borrowedBooks = FetchBorrowedBooksFromDatabase(startDate, endDate);
                 var returnedBooks = FetchReturnedBooksFromDatabase(startDate, endDate);
                 var borrowCountData = FetchBorrowCountFromDatabase(startDate, endDate);
                 var popularGenreData = FetchPopularGenresFromDatabase(startDate, endDate);
 
-                // Create the MigraDoc document
+               
                 Document document = CreateDocument(
                     borrowingHistory,
                     borrowedBooks,
@@ -257,18 +256,18 @@ namespace Hontrack_library
                     startDate,
                     endDate);
 
-                // Render the document into a PDF
+           
                 PdfDocumentRenderer renderer = new PdfDocumentRenderer();
                 renderer.Document = document;
                 renderer.RenderDocument();
 
-                // Save the PDF
+             
                 renderer.PdfDocument.Save(filePath);
 
-                // Notify the user
+     
                 MessageBox.Show($"PDF generated successfully at: {filePath}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Optionally open the PDF
+          
                 Process.Start(filePath);
             }
             catch (Exception ex)
@@ -377,7 +376,7 @@ namespace Hontrack_library
                 {
                     conn.Open();
                     string query = "SELECT borrowerID, borrowDate, returnDate, Status, bookISBN, bookTitle " +
-                                   "FROM tbl_booktransac WHERE Status = 'Borrowed' AND  DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; // Filter by selected date
+                                   "FROM tbl_booktransac WHERE Status = 'Borrowed' AND  DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; 
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {
@@ -420,7 +419,7 @@ namespace Hontrack_library
                 {
                     conn.Open();
                     string query = "SELECT borrowerID, borrowDate, returnDate, Status, bookISBN, bookTitle " +
-                                   "FROM tbl_booktransac WHERE Status = 'Returned' AND DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; // Filter by selected date
+                                   "FROM tbl_booktransac WHERE Status = 'Returned' AND DATE(borrowDate) BETWEEN @StartDate AND @EndDate"; 
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {
@@ -493,7 +492,7 @@ namespace Hontrack_library
 
 
 
-        // Create MigraDoc document from the fetched data
+    
         private Document CreateDocument(
          List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> historyData,
          List<(string Borrower, string BookTitle, string BookNum, string BorrowDate, string ReturnDate, string Status)> borrowedBooks,
@@ -501,7 +500,7 @@ namespace Hontrack_library
          List<(string BookTitle, string BookNum, string bookGenre, int BorrowCount)> borrowCountData,
          List<(string Genre, int BorrowCount)> genreData,
          DateTime startDate,
-         DateTime endDate) // Pass startDate and endDate
+         DateTime endDate) 
         {
             Document document = new Document();
             Style style = document.Styles["Normal"];
@@ -509,22 +508,16 @@ namespace Hontrack_library
             style.Font.Size = 11;
             Section section = document.AddSection();
 
-            // Add header with date range
             AddHeader(section, startDate, endDate);
 
-            // Create Borrowing History Table
             AddTableToSection(section, historyData, "Borrowing History");
 
-            // Create Borrowed Books Table
             AddTableToSection(section, borrowedBooks, "Borrowed Books");
 
-            // Create Returned Books Table
             AddTableToSection(section, returnedBooks, "Returned Books");
 
-            // Create Borrow Count Table
             AddBorrowCountTable(section, borrowCountData);
 
-            // Create Popular Genres Table
             AddPopularGenresTable(section, genreData);
 
             return document;
@@ -532,7 +525,6 @@ namespace Hontrack_library
 
         private void AddHeader(Section section, DateTime startDate, DateTime endDate)
         {
-            // Company Title
             Paragraph companyTitle = section.AddParagraph();
             companyTitle.AddFormattedText("Hontrack", TextFormat.Bold).Font.Color = Colors.Green;
             companyTitle.AddText(": Library Management");
@@ -541,20 +533,19 @@ namespace Hontrack_library
             companyTitle.Format.Alignment = ParagraphAlignment.Left;
             section.AddParagraph("\n");
 
-            // PDF Generation Date
-            // PDF Generated Date
+
             Paragraph dateParagraph = section.AddParagraph($"PDF Generated on: {DateTime.Now:MMMM dd, yyyy}");
             dateParagraph.Format.Font.Name = "Calibri";
             dateParagraph.Format.Font.Size = 10;
-            dateParagraph.Format.Font.Italic = true; // Enable italics here
+            dateParagraph.Format.Font.Italic = true; 
             dateParagraph.Format.Alignment = ParagraphAlignment.Right;
             section.AddParagraph("\n");
 
-            // Date Range
+            
             Paragraph dateRangeParagraph = section.AddParagraph($"Data Recorded from: {startDate:MMMM dd, yyyy} to {endDate:MMMM dd, yyyy}");
             dateRangeParagraph.Format.Font.Name = "Calibri";
             dateRangeParagraph.Format.Font.Size = 10;
-            dateRangeParagraph.Format.Font.Italic = true; // Enable italics here as well
+            dateRangeParagraph.Format.Font.Italic = true;
             dateRangeParagraph.Format.Alignment = ParagraphAlignment.Right;
             section.AddParagraph("\n");
 
@@ -572,15 +563,13 @@ namespace Hontrack_library
             Table table = section.AddTable();
             table.Borders.Width = 0.75;
 
-            // Table Columns
-            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; // Borrower
-            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; // Book Title
-            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; // Book Number
-            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; // Borrow Date
-            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; // Return Date
-            table.AddColumn("2cm").Format.Alignment = ParagraphAlignment.Center; // Status
+            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center;
+            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; 
+            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; 
+            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; 
+            table.AddColumn("3cm").Format.Alignment = ParagraphAlignment.Center; 
+            table.AddColumn("2cm").Format.Alignment = ParagraphAlignment.Center; 
 
-            // Table Header
             Row headerRow = table.AddRow();
             headerRow.Shading.Color = Colors.LightGray;
             headerRow.Format.Font.Name = "Verdana";
@@ -596,7 +585,6 @@ namespace Hontrack_library
             headerRow.Cells[4].AddParagraph("Return Date");
             headerRow.Cells[5].AddParagraph("Status");
 
-            // If data is empty, add a single row with "No data available"
             if (data.Count == 0)
             {
                 Row noDataRow = table.AddRow();
@@ -616,7 +604,6 @@ namespace Hontrack_library
                     row.TopPadding = 7;
                     row.BottomPadding = 7;
 
-                    // Apply alternating row color
                     if (isAlternate)
                         row.Shading.Color = Colors.WhiteSmoke;
 
@@ -631,7 +618,6 @@ namespace Hontrack_library
                 }
 
             }
-            // Table Content with Alternating Row Colors
            
             section.AddParagraph("\n\n");
         }
@@ -648,10 +634,10 @@ namespace Hontrack_library
             Table countTable = section.AddTable();
             countTable.Borders.Width = 0.75;
 
-            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center; // Book Title
-            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center; // Book Number
+            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center; 
+            countTable.AddColumn("4cm").Format.Alignment = ParagraphAlignment.Center;
             countTable.AddColumn("4cm").Format.Alignment= ParagraphAlignment.Center;
-            countTable.AddColumn("5cm").Format.Alignment = ParagraphAlignment.Center; // Borrow Count
+            countTable.AddColumn("5cm").Format.Alignment = ParagraphAlignment.Center; 
 
             Row countHeader = countTable.AddRow();
             countHeader.Shading.Color = Colors.LightGray;
@@ -681,7 +667,7 @@ namespace Hontrack_library
                     countRow.TopPadding = 5;
                     countRow.BottomPadding = 5;
 
-                    // Apply alternating row color
+                  
                     if (isAlternate)
                         countRow.Shading.Color = Colors.WhiteSmoke;
 
@@ -709,11 +695,9 @@ namespace Hontrack_library
             Table genreTable = section.AddTable();
             genreTable.Borders.Width = 0.75;
 
-            // Add Columns
-            genreTable.AddColumn("9cm").Format.Alignment = ParagraphAlignment.Center; // Genre
-            genreTable.AddColumn("8cm").Format.Alignment = ParagraphAlignment.Center; // Borrow Count
+            genreTable.AddColumn("9cm").Format.Alignment = ParagraphAlignment.Center;
+            genreTable.AddColumn("8cm").Format.Alignment = ParagraphAlignment.Center; 
 
-            // Add Header
             Row headerRow = genreTable.AddRow();
             headerRow.Shading.Color = Colors.LightGray;
             headerRow.Format.Font.Name = "Verdana";
@@ -724,7 +708,6 @@ namespace Hontrack_library
             headerRow.Cells[0].AddParagraph("Genre");
             headerRow.Cells[1].AddParagraph("Borrow Count");
 
-            // Add Rows
             if (genreData.Count == 0)
             {
                 Row noDataRow = genreTable.AddRow();
@@ -741,7 +724,6 @@ namespace Hontrack_library
                     row.TopPadding = 5;
                     row.BottomPadding = 5;
 
-                    // Apply alternating row color
                     if (isAlternate)
                         row.Shading.Color = Colors.WhiteSmoke;
 
@@ -778,7 +760,6 @@ namespace Hontrack_library
                 // Update rotation angle
                 rotationAngle = (rotationAngle + 90) % 360;
 
-                // Rotate the image and update the PictureBox
                 Refresh.Image = RotateImage(Properties.Resources.icons8_refresh_50, rotationAngle);
 
                 //MessageBox.Show("Data refreshed successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);

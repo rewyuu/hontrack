@@ -56,7 +56,7 @@ namespace Hontrack_library
         {
             refreshTimer = new Timer();
             refreshTimer.Interval = 5000; // Update every 5 seconds (5000 ms)
-          //  refreshTimer.Tick += RefreshData; // Bind to the Tick event
+             refreshTimer.Tick += RefreshData; // Bind to the Tick event
             refreshTimer.Start(); // Start the timer
         }
 
@@ -70,8 +70,7 @@ namespace Hontrack_library
                     displayAb();
                     displayBb();
                     displayRb();
-                    LoadChart();
-                    LoadGenres();
+                    
                 }));
             }
             else
@@ -80,8 +79,7 @@ namespace Hontrack_library
                 displayAb();
                 displayBb();
                 displayRb();
-                LoadChart();
-                LoadGenres();
+               
             }
         }
 

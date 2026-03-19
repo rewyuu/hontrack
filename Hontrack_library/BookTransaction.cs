@@ -16,7 +16,7 @@ namespace Hontrack_library
       
         // public DateTime Published { get; set; }
         public string Borrow { get; set; }
-        public string Return { get; set; }  // Store return date as string for easy checking
+        public string Return { get; set; }  
         public string Status { get; set; }
 
         private readonly string connectionString = "server=127.0.0.1; user=root; database=hontrack; password=";
@@ -31,11 +31,11 @@ namespace Hontrack_library
                 {
                     mysql.Open();
 
-                    // Start with the base query to get books that have not been deleted.
+                  
                     string selectData = "SELECT * FROM tbl_booktransac WHERE deleteDate IS NULL";
 
-                    // Only add filters if the corresponding parameter is not null or empty
-                  
+           
+               
                   
                  
 

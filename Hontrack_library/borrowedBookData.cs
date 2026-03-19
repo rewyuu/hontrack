@@ -54,7 +54,6 @@ namespace Hontrack_library
                                 Status = reader.GetString("Status"),
                                 bookGenre = reader.GetString("bookGenre"),
                                 Borrow = reader.GetDateTime("borrowDate").ToString("yyyy-MM-dd"),
-                                // Check if the return_due date is overdue
                                 Return_due = reader.IsDBNull(reader.GetOrdinal("returnDue"))
                                     ? "Not yet returned"
                                     : CheckIfOverdue(reader.GetDateTime("returnDue"))
@@ -67,7 +66,7 @@ namespace Hontrack_library
             return bookTransactions;
         }
 
-        // Method to check if the return_due date is overdue
+  
         private string CheckIfOverdue(DateTime returnDueDate)
         {
             if (returnDueDate < DateTime.Now)

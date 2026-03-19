@@ -523,25 +523,25 @@ namespace Hontrack_library
 
         private Bitmap RotateImage(Image image, float angle)
         {
-            // Determine the size of the rotated image
             float offset = Math.Max(image.Width, image.Height) * (float)Math.Sqrt(2); // Diagonal
             Bitmap rotatedImage = new Bitmap((int)offset, (int)offset);
-            rotatedImage.SetResolution(image.HorizontalResolution, image.VerticalResolution); // Maintain resolution
+            rotatedImage.SetResolution(image.HorizontalResolution, image.VerticalResolution);
 
             using (Graphics g = Graphics.FromImage(rotatedImage))
             {
-                g.Clear(Color.Transparent); // Set a transparent background
+                g.Clear(Color.Transparent); 
                 g.TranslateTransform(offset / 2, offset / 2); // Move to the center
-                g.RotateTransform(angle); // Rotate the image
+                g.RotateTransform(angle); 
                 g.TranslateTransform(-image.Width / 2, -image.Height / 2); // Move back to original top-left
-                g.DrawImage(image, new Point(0, 0)); // Draw the image
+                g.DrawImage(image, new Point(0, 0));
             }
 
             return rotatedImage;
         }
 
-       
-      
+        private void label10_Click(object sender, EventArgs e)
+        {
 
+        }
     }
 }
